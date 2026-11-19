@@ -44,7 +44,7 @@ The user chooses the mode: `deck` (spoken, 1920×1080) or `guide` (read alone, A
 2. Intake: mode, subject, audience, duration or term list, sources, destination folder.
 3. Deck: turn the duration into slides (about 1 per minute). Propose the theme. Show `catalog/index.html` so the user picks components by sight.
 4. Draft the outline (`component | message | visual | spoken note [| speaker [| m:ss]]`), run `tools/outline.py`, review the component mix and repeated structures, show outline + plan with a brief diversity rationale. Stop for gate 1.
-5. Copy the shell, `themes/deck-base.css` + the theme (or `metro.css` for a Metro guide; for an experimental A4 guide, copy its self-contained example instead), `assets/fonts/`, `assets/anim/` for a deck (the shell links it last; never ship an unanimated deck HTML or a separate animated copy), `assets/katex/` if a formula is used, and the components into the destination. No ad-hoc CSS unless it becomes a component.
+5. Copy the shell, `themes/deck-base.css` + the theme (or `metro.css` for a Metro guide; for an experimental A4 guide, follow its copy instructions below), `assets/fonts/`, `assets/anim/` for a deck (the shell links it last; never ship an unanimated deck HTML or a separate animated copy), `assets/katex/` if a formula is used, and the components into the destination. No ad-hoc CSS unless it becomes a component.
 6. Run `tools/render.sh` and `tools/check_deck.py --mode … --outline … --dom`. Inspect thumbnails individually and as a sequence for structural diversity, hierarchy, purposeful whitespace and content fit; fix accidental emptiness, overflow, empty pages, and density without filling space for its own sake.
 7. Open the PDF in the user's viewer (`setsid -f xdg-open destination/index.pdf`), give the HTML (animated) and PDF paths. Stop for gate 2.
 8. Group talk: build the speaker guide with `tools/speaker_guide.py` as a separate guide, or adapt `bauhaus-a4` manually if approved; render, check and open it for review.
@@ -64,15 +64,17 @@ Copiá el HTML elegido y `plantillas.css` a la carpeta de entrega. Copiá tambi�
 
 ## Cinco temas A4 experimentales (no Metro)
 
-Después de aprobar el esquema, copiá **solo** el HTML elegido de `examples/temas-a4/` a la carpeta de entrega. Cada ejemplo es autocontenido: no agregues `metro.css`, `deck-base.css`, ni recursos externos. Los cinco parten de actividades sobre el microclima del patio:
+Después de aprobar el esquema, copiá el HTML elegido de `examples/temas-a4/` a la carpeta de entrega. Los ejemplos son autocontenidos salvo Terminal, que usa su propia hoja de estilos. No agregues `metro.css`, `deck-base.css` ni recursos externos. Los cinco parten de actividades sobre el microclima del patio:
 
 | Tema | Archivo | Cuándo elegirlo |
 |---|---|---|
 | `editorial-a4` | `01-editorial.html` | Explicar un hallazgo con entradilla, columnas y figura de datos. |
 | `plano-lavanda-a4` | `02-plano-lavanda.html` | Enseñar un montaje con dibujo acotado y controles de verificación. |
 | `cuaderno-a4` | `03-cuaderno.html` | Registrar observaciones a mano con croquis, margen Cornell y síntesis. |
-| `terminal-a4` | `04-terminal.html` | Ensayar una voz con texto grande y señales; el fondo oscuro usa más tinta. |
+| `terminal-a4` | `04-terminal.html` | Ensayar una voz con texto grande y señales; cabecera oscura en pantalla y salida monocromática en papel. |
 | `bauhaus-a4` | `05-bauhaus.html` | Ensayar varias voces con una partitura de entradas, pases y silencios. |
+
+Para Terminal, copiá también `themes/terminal-guide.css` a `themes/` dentro de la entrega. Si el HTML queda en la raíz de la entrega, cambiá su `href` de `../../themes/terminal-guide.css` a `themes/terminal-guide.css`. Conservá `body.terminal-guide` y las clases `tg-*`: el HTML abre sin conexión con esa ruta relativa y fuentes del sistema.
 
 Sustituí el contenido por el del curso. Actualizá valores, escalas y pies en las figuras; cotas y unidades en el plano; campos del cuaderno; y tiempos, señales y contingencias en los guiones. Conservá una lectura clara sin depender del color. Renderizá con `tools/render.sh` y comprobá con `python3 tools/check_deck.py HTML --mode guide --expect 1 --dom` y `pdfinfo` (los cinco ejemplos ocupan una página A4 vertical). En la impresión manual usá A4 vertical, escala 100 %, fondos activados y encabezados/pies del navegador desactivados. Volvé a verificar si cambia la extensión del material.
 

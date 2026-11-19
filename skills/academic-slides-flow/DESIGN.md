@@ -70,7 +70,23 @@ theme can override them and every component works in every deck theme.
 | `plano-lavanda`, `plano-durazno`, `plano-menta` | experimental | the Plano technical-sheet direction (`design/slides-theme-directions/01-plano.html`, repo) in three soft palettes; no grid, no near-black ink |
 
 An experimental theme becomes proven when a real deck in it passes gate 2.
-`metro.css` stays the guide theme.
+`metro.css` remains the standard study guide and generated speaker guide theme.
+
+## Terminal A4 rehearsal sheet
+
+`themes/terminal-guide.css` implements the selected `design/temas-a4/04-terminal.html`
+board in `examples/temas-a4/04-terminal.html`. It is independent of the Terminal
+deck, Metro, and the speaker guide generator. The theme is opt-in via
+`body.terminal-guide`; `tg-*` classes distinguish the status strip and readout
+panel from the timed cues, spoken beats, pauses, closing emphasis, and footer.
+The palette shares `--bg`, `--fg`, `--muted`, and `--a1` with the Terminal deck;
+`--paper` and `--ink` define the script surface. Print uses a named A4 page
+and switches to monochrome without losing the cue hierarchy.
+
+The example links `../../themes/terminal-guide.css` in the skill tree. For an
+offline delivery, copy the HTML to the destination root and the CSS into its
+`themes/` folder, then change the link to `themes/terminal-guide.css`. No other
+stylesheets, font files, or network resources are required.
 
 ## Visual deck components (2026-10-13)
 
@@ -104,7 +120,8 @@ academic-slides-flow/
 ├── SKILL.md                  # activation, flow, hard rules (≤ 80 lines)
 ├── themes/
 │   ├── deportivo.css         # tokens + base slide variants
-│   └── metro.css
+│   ├── metro.css
+│   └── terminal-guide.css   # Terminal A4 cue sheet
 ├── components/               # one HTML snippet + CSS per proven pattern
 │   ├── cover.html
 │   ├── section-divider.html
