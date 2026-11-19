@@ -1,8 +1,101 @@
-<!doctype html><html lang="es" data-mode="guide"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Terminal · Guion de exposición</title><style>
-@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;background:#0B0F0C;color:#D7FFD9;font:11pt/1.4 'Fira Code',monospace}.page{width:min(100%,210mm);min-height:297mm;margin:auto;padding:15mm;background:#0B0F0C}header{border-top:8px solid #39FF88;border-bottom:1px solid #6FA77A;padding:4mm 0;color:#39FF88}h1{font-size:clamp(32px,7vw,60px);line-height:1;margin:4mm 0;letter-spacing:-.05em}.beat{display:grid;grid-template-columns:7em 1fr;align-items:start;gap:4mm;border-bottom:1px solid #6FA77A;padding:6mm 0}.cue{border-right:2px solid #39FF88;margin:0;padding:0 .5em .5em 0;color:#5CC8FF;font-size:11pt}time{display:block;color:#39FF88;font-size:15pt}.spoken{font-size:clamp(22px,4.4vw,32px);line-height:1.19;margin:0;letter-spacing:-.035em}.spoken strong{color:#39FF88}footer{padding-top:5mm;color:#D7FFD9}footer strong{color:#FF4FD8}@media screen and (max-width:500px){.page{padding:6vw;min-height:0}.beat{grid-template-columns:1fr;gap:2mm}.cue{border-right:0;border-left:2px solid #39FF88;padding:0 0 0 .5em}time{display:inline}}@media print{body,.page{print-color-adjust:exact;-webkit-print-color-adjust:exact}.page{width:210mm}}
-</style></head><body><main class="page"><header>▶ VOZ ÚNICA / 01:00 / ENSAYO<h1>¿Aire o sensor?</h1>Leé solo la columna grande. Las señales no se dicen.</header>
-<section class="beat"><h2 class="cue"><time datetime="PT0S">00:00</time>MIRÁ AL PÚBLICO</h2><p class="spoken">Dos sensores en el mismo patio marcan 36 y 30 grados. <strong>¿Cuál mide el aire?</strong></p></section>
-<section class="beat"><h2 class="cue"><time datetime="PT15S">00:15</time>SEÑALÁ LA FIGURA</h2><p class="spoken">El sol calienta el sensor expuesto. Esa lectura mezcla el efecto del aire con el de la radiación.</p></section>
-<section class="beat"><h2 class="cue"><time datetime="PT33S">00:33</time>PAUSA BREVE</h2><p class="spoken">Para comparar sitios, usamos el mismo abrigo, la misma altura y la misma hora.</p></section>
-<section class="beat"><h2 class="cue"><time datetime="PT48S">00:48</time>BAJÁ EL RITMO</h2><p class="spoken"><strong>Primero controlamos el instrumento.</strong> Después interpretamos la diferencia.</p></section>
-<footer><strong>SI FALTAN 10 S:</strong> omití los valores iniciales, no la regla de comparación. · Cierre 01:00</footer></main></body></html>
+<!doctype html>
+<html lang="es" data-mode="guide">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terminal · Guion de estudio</title>
+<style>
+@page { size: A4; margin: 0 }
+:root {
+  --bg: #0B0F0C;
+  --paper: #F4F4F7;
+  --ink: #17181C;
+  --signal: #D7FFD9;
+  --muted: #6FA77A;
+  --live: #39FF88;
+  --mono: ui-monospace, monospace;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 system-ui, sans-serif }
+h1, h2, p, figure, dl, dd { margin: 0 }
+.page { width: min(100%, 210mm); min-height: 297mm; margin: auto; background: var(--paper) }
+header, .script, footer { padding-inline: clamp(20px, 6vw, 52px) }
+header { padding-block: 26px 32px; background: var(--bg); color: var(--signal) }
+.strip, .cue, .reading dt, figcaption, .pause, footer {
+  font: 700 14px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+}
+.strip { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; border-bottom: 1px solid var(--muted); padding-bottom: 12px }
+.live::before { content: ''; display: inline-block; width: .58em; height: .58em; margin-right: .65em; background: var(--live); border-radius: 50%; vertical-align: .06em }
+h1 { margin-block: 20px; color: var(--paper); font-size: clamp(36px, 7vw, 64px); line-height: 1; letter-spacing: -.055em }
+figure { border: 1px solid var(--muted) }
+figcaption { padding: 8px 14px; border-bottom: 1px solid var(--muted) }
+.readouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.reading { padding: 9px clamp(10px, 3vw, 24px) 15px }
+.reading + .reading { border-left: 1px solid var(--muted) }
+.reading dd { color: var(--live); font: 700 clamp(52px, 12vw, 92px)/1.04 var(--mono); letter-spacing: -.085em }
+.reading dd span { font-size: .55em; vertical-align: .32em; letter-spacing: -.04em }
+.script { padding-block: 23px 26px }
+.key { margin-bottom: 17px; font-size: 15px }
+.cue { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 5px }
+time { font-size: 15px; letter-spacing: 0 }
+.spoken { max-width: 48ch; font-size: clamp(20px, 3vw, 25px); line-height: 1.35; letter-spacing: -.016em }
+.pause { display: flex; align-items: center; gap: 12px; margin-block: 12px }
+.pause::after { content: ''; flex: 1; border-top: 1px dashed currentColor }
+.procedure { margin-top: 16px }
+.close { margin-top: 20px; padding: 12px 16px 15px; border: solid var(--ink); border-width: 1px 1px 1px 5px }
+.close .spoken { font-size: clamp(23px, 3.5vw, 30px); line-height: 1.2 }
+footer { border-top: 1px solid var(--ink); padding-block: 10px 13px }
+@media screen and (max-width: 420px) {
+  .reading dt, figcaption { letter-spacing: 0 }
+  .reading { padding-inline: 10px }
+}
+@media print {
+  :root { --bg: transparent; --paper: #FFFFFF; --signal: var(--ink); --live: var(--ink); --muted: var(--ink) }
+  .page { width: 210mm; min-height: 0; padding-block: 10mm }
+  header, .script, footer { padding-inline: 15mm }
+  header { padding-block: 0 4mm }
+  h1 { color: var(--ink); font-size: 34pt; margin-block: 4mm }
+  .reading dd { font-size: 48pt }
+  .script { padding-block: 4mm }
+  .spoken { max-width: none; font-size: 17pt }
+  .close .spoken { font-size: 21pt }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header>
+    <div class="strip"><span class="live">Terminal / En ensayo</span><span>Voz única · 01:00</span></div>
+    <h1>¿Aire o sensor?</h1>
+    <figure>
+      <figcaption>Lecturas de los sensores · °C</figcaption>
+      <dl class="readouts">
+        <div class="reading"><dt>Al sol</dt><dd>36<span>°</span></dd></div>
+        <div class="reading"><dt>A la sombra</dt><dd>30<span>°</span></dd></div>
+      </dl>
+    </figure>
+  </header>
+  <div class="script">
+    <p class="key">Leé el texto grande. Los tiempos, las señales y las pausas no se dicen.</p>
+    <section>
+      <h2 class="cue"><time datetime="PT0S">00:00</time> Mirá al público</h2>
+      <p class="spoken">En el mismo patio, un sensor al sol marca treinta y seis grados y otro, a la sombra, marca treinta. ¿Eso quiere decir que el aire al sol está seis grados más caliente?</p>
+    </section>
+    <p class="pause">Pausa · 2 s</p>
+    <section>
+      <h2 class="cue"><time datetime="PT18S">00:18</time> Señalá el 36°</h2>
+      <p class="spoken">No necesariamente. El sol puede calentar el sensor directamente. Y el que está a la sombra tampoco nos da, por sí solo, una medida de referencia.</p>
+    </section>
+    <section class="procedure">
+      <h2 class="cue"><time datetime="PT31S">00:31</time> Volvé al público</h2>
+      <p class="spoken">Para comparar, ponemos ambos sensores en abrigos ventilados que los protejan del sol, a la misma altura. Después tomamos las dos lecturas a la misma hora.</p>
+    </section>
+    <section class="close">
+      <h2 class="cue"><time datetime="PT46S">00:46</time> Pausa 2 s · Bajá el ritmo</h2>
+      <p class="spoken"><strong>Primero igualá cómo medís. Recién después compará la temperatura del aire.</strong></p>
+    </section>
+  </div>
+  <footer><time datetime="PT1M">01:00</time> · Fin</footer>
+</main>
+</body>
+</html>
