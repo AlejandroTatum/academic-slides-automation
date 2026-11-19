@@ -1,12 +1,48 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sistema observado</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#F4F4F7;color:#17181C;font:20px/1.35 system-ui,sans-serif}main{max-width:1440px;margin:auto;padding:44px 60px}h1{font:700 48px Georgia,serif;margin:0 0 12px}h2{font-size:27px;margin:28px 0 12px}p{margin:8px 0}.palettes{display:grid;grid-template-columns:1fr 1fr;gap:10px 40px}.row{display:grid;grid-template-columns:140px repeat(8,1fr);align-items:center;gap:4px}.sw{height:28px;border:1px solid #17181C}.demo{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.dot{width:80px;height:80px;border-radius:50%;background:#17181C;color:#F4F4F7;display:grid;place-items:center;font-weight:700}.node{padding:20px;border:5px solid #17181C}.frame{padding:20px;box-shadow:inset 0 0 0 6px #6B4A2E;background:#EEEBE0;color:#21402F}.small{font-size:16px}.mono{font-family:ui-monospace,monospace}@media(max-width:800px){.palettes{grid-template-columns:1fr}main{padding:24px}.row{grid-template-columns:90px repeat(8,1fr)}}
+*{box-sizing:border-box}
+body{margin:0;background:#F4F4F7;color:#17181C;font:20px/1.35 system-ui,sans-serif}
+main{width:1440px;max-width:100%;margin:auto;padding:44px clamp(16px,4vw,60px)}
+h1{font:700 48px Georgia,serif;margin:0 0 12px}h2{font-size:27px;margin:28px 0 12px}p{margin:8px 0}
+.palettes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,32rem),1fr));gap:10px 40px}
+.row{margin:0}.swatches{display:flex;gap:4px;flex-wrap:wrap;padding:0;list-style:none;margin:4px 0 12px}
+.sw{flex:1;min-width:68px;font-size:12px}.chip{display:block;height:28px;border:1px solid #17181C}.sw code{display:block}
+.demo{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.small{font-size:16px}.mono{font-family:ui-monospace,monospace}
+.dot{width:85px;height:85px;border-radius:50%;background:#17181C;color:#F4F4F7;display:grid;place-items:center;font-weight:700}
+.node,.notes,.pop,.frame{padding:20px}.node{border:2px solid #17181C}.notes{border:2px solid #17181C;border-radius:18px}
+.frame{padding:72px;box-shadow:inset 0 0 0 30px #6B4A2E,inset 0 0 0 36px #4E351F;background:#21402F;color:#EEEBE0}
+.pop{background:#FFFFFF;color:#111111;border:4px solid #111111;box-shadow:16px 16px 0 #111111;margin:0 16px 16px 0}
+.metro{background:#F3EFE6;color:#1B1B1F;border:1px solid #CFC7B6;padding:16mm 15mm 18mm;position:relative}
+.metro::before,.deck-stripe{background:linear-gradient(90deg,#E4572E 0 25%,#1F9E8F 25% 50%,#6C4FD1 50% 75%,#E9A21B 75%)}
+.metro::before{content:'';position:absolute;inset:0 0 auto;height:2.2mm}.metro h3{font-size:20pt;margin:0 0 5mm}.metro p{font-size:10.5pt}.metro footer{border-top:.3mm solid #CFC7B6;padding-top:1.6mm;color:#6A665E;font:7pt ui-monospace,monospace}
+.deck-stripe{height:12px;border-radius:6px}
+.plano{--rail:color-mix(in srgb,var(--mark) 10%,var(--panel));--line:color-mix(in srgb,var(--fg) 30%,transparent);background:linear-gradient(to right,var(--rail) 0 26px,var(--mark) 26px 27px,transparent 27px),var(--surface);color:var(--fg);padding:12px 12px 12px 38px}
+.plano div{border:1px solid var(--line);padding:12px;position:relative}.plano div::before,.plano div::after{content:'';position:absolute;width:9px;height:9px;border:solid var(--mark);pointer-events:none}.plano div::before{top:-3px;left:-3px;border-width:1px 0 0 1px}.plano div::after{bottom:-3px;right:-3px;border-width:0 1px 1px 0}
+.plano.alt{--rail:color-mix(in srgb,var(--fg) 14%,var(--surface));--line:color-mix(in srgb,var(--fg) 45%,transparent)}
+.bars{list-style:none;padding:0}.bars li{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) auto;gap:12px;align-items:center}.track{height:18px;background:#FFFFFF;border:1px solid #17181C;border-radius:12px;overflow:hidden}.fill{display:block;height:100%;background:#17181C}
+.scale{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:12px}.scale p{overflow-wrap:anywhere}.space{display:inline-block;max-width:100%;height:12px;background:#17181C}
 </style></head><body><main><h1>Sistema observado</h1><p>Fuentes y valores completos en <code>design/system.md</code>. Fuentes de sistema aproximan las familias locales del deck.</p>
 <h2>Paletas · ocho roles por tema</h2><p class="small">Superficie · texto · secundario · acentos 1–3 · superficie y texto alternos. No toda combinación cumple contraste.</p><div class="palettes" id="palettes"></div>
-<h2>Metro · guía</h2><p class="small">9 roles de guía: paper, paper-2, ink, muted, rule, a, b, c, d (metro.css).</p><div class="demo" aria-label="Colores de la guía metro"><span class="sw" style="width:70px;background:#F3EFE6" title="#F3EFE6"></span><span class="sw" style="width:70px;background:#E9E3D6" title="#E9E3D6"></span><span class="sw" style="width:70px;background:#1B1B1F" title="#1B1B1F"></span><span class="sw" style="width:70px;background:#6A665E" title="#6A665E"></span><span class="sw" style="width:70px;background:#CFC7B6" title="#CFC7B6"></span><span class="sw" style="width:70px;background:#E4572E" title="#E4572E"></span><span class="sw" style="width:70px;background:#1F9E8F" title="#1F9E8F"></span><span class="sw" style="width:70px;background:#6C4FD1" title="#6C4FD1"></span><span class="sw" style="width:70px;background:#E9A21B" title="#E9A21B"></span></div>
-<h2>Tipografía y ritmo</h2><div class="demo"><strong style="font:700 52px Georgia,serif">Título</strong><span style="font-size:32px">Cuerpo · 32 px</span><span class="mono">KICKER / PIE</span></div><p>Deck base: margen 96 / 140 / 150 px; separación 44 px; pie a 46 px. Títulos 86 / 104 / 128 px.</p>
-<h2>Componentes y acabados observados</h2><div class="demo"><div class="node"><strong>Lector</strong><p>Solicita un libro</p></div><span>realiza →</span><div class="node"><strong>Préstamo</strong><p>Registra la salida</p></div><div class="dot">1</div><div class="frame">Marco de pizarra<br><span class="small">sombra interior, escala reducida</span></div><div style="background:#FFFFFF;color:#111111;border:4px solid #111111;padding:12px;box-shadow:16px 16px 0 #111111">Sombra pop</div></div><p class="small">Mapa: deck-case-map.html · círculo: flow-steps.html · marco: pizarra.css. Tamaños ilustrativos en esta hoja.</p>
+<h2>Metro · guía A4 y deck</h2>
+<p>La guía tiene cuatro líneas semánticas; el deck tiene tres acentos. El naranja de su franja inferior no añade un cuarto rol al contrato.</p>
+<div class="row" id="metro-colors"></div>
+<div class="metro"><p class="mono" style="font-size:7.5pt">GUÍA · SISTEMAS OPERATIVOS</p><h3>Planificación de procesos</h3><p>A · Reglas: distinguir el orden de llegada de la prioridad.</p><footer>01 · 210 × 297 mm en impresión</footer></div>
+<p class="small">Franja inferior del deck, radio de 6 px</p><div class="deck-stripe" aria-hidden="true"></div>
+<h2>Plano · lavanda, durazno y menta</h2>
+<p>Riel y marcas de corte en escala reducida. Las muestras de panel y borde son tokens declarados; el marco usa la mezcla de línea, no el token de borde.</p>
+<div class="palettes" id="plano"></div>
+<h2>Tipografía y ritmo del deck base</h2>
+<div class="scale"><p style="font:700 86px Georgia,serif">86</p><p style="font:700 104px Georgia,serif">104</p><p style="font:700 128px Georgia,serif">128</p><p style="font-size:40px">Entradilla · 40 px</p><p style="font-size:32px">Cuerpo · 32 px</p><p class="mono" style="font-size:26px">KICKER · 26 px</p><p class="mono" style="font-size:22px">PIE · 22 px</p></div>
+<p>Padding 96 / 140 / 150 px; separación 44 px; pie a 46 px.</p>
+<div class="demo" id="space"></div>
+<h2>Componentes y acabados observados</h2>
+<div class="demo"><div class="node">Lector</div><span>registra →</span><div class="node">Préstamo</div><span>vincula →</span><div class="node">Ejemplar</div></div>
+<div class="demo"><div class="dot">1</div><p>Identificar la copia antes de registrar su salida.</p><div class="notes">Notas · radio de 18 px</div><div class="frame">Marco de pizarra</div><div class="pop">Sombra pop</div></div>
+<figure><div class="deck-stripe" role="img" aria-label="Cuatro segmentos contiguos de igual longitud"></div><figcaption>Figura y pie: franja Metro deck, aquí aislada para mostrar sus cuatro segmentos.</figcaption></figure>
+<p class="small">Barras · valores del ejemplo de <code>bar-rows.html</code>, no mediciones nuevas.</p>
+<ul class="bars"><li>Corte<span class="track" aria-hidden="true"><span class="fill" style="width:40%"></span></span><strong>40 %</strong></li><li>Ensamblaje<span class="track" aria-hidden="true"><span class="fill" style="width:75%"></span></span><strong>75 %</strong></li></ul>
+<p class="small">Mapa: deck-case-map.html · círculo: flow-steps.html (a escala 1:2) · figura: figure-full.html. Para barras, usar categorías y porcentajes reales; para el índice Metro, hacer coincidir cada destino con el ID de su ficha.</p>
 <script>
 const rows=[
 ['base','#F4F4F7','#17181C','#6B6E7A','#3D6BFF','#FFD600','#7395FF','#131316','#FFFFFF'],
@@ -22,5 +58,38 @@ const rows=[
 ['plano-lavanda','#F3F0FA','#4E4670','#6A6388','#6E4BB8','#B84A33','#237365','#6E4BB8','#FFFFFF'],
 ['plano-durazno','#FBF0EA','#6A4A44','#80635B','#B23F56','#3767A3','#437835','#B23F56','#FFFFFF'],
 ['plano-menta','#ECF6F3','#365E58','#557570','#1A7566','#B04A34','#5256B5','#1A7566','#FFFFFF']];
-const root=document.querySelector('#palettes');for(const [name,...colors] of rows){const row=document.createElement('div');row.className='row';const label=document.createElement('strong');label.textContent=name;row.append(label);for(const color of colors){const sw=document.createElement('span');sw.className='sw';sw.style.background=color;sw.title=color;sw.setAttribute('aria-label',color);row.append(sw)}root.append(row)}
+const roles=['bg','fg','muted','a1','a2','a3','alt-bg','alt-fg'];
+function swatches(target, names, colors){
+  const list=document.createElement('ul');list.className='swatches';
+  colors.forEach((color,i)=>{
+    const sw=document.createElement('li');sw.className='sw';
+    const chip=document.createElement('span');chip.className='chip';chip.style.background=color;chip.setAttribute('aria-hidden','true');
+    const name=document.createElement('code');name.textContent=`--${names[i]}`;
+    const value=document.createElement('code');value.textContent=color;
+    sw.append(chip,name,value);list.append(sw);
+  });
+  target.append(list);
+}
+for(const [name,...colors] of rows){
+  const row=document.createElement('figure');row.className='row';
+  const label=document.createElement('figcaption');label.textContent=name;row.append(label);
+  swatches(row,roles,colors);document.querySelector('#palettes').append(row);
+}
+swatches(document.querySelector('#metro-colors'),['paper','paper-2','ink','muted','rule','a','b','c','d'],['#F3EFE6','#E9E3D6','#1B1B1F','#6A665E','#CFC7B6','#E4572E','#1F9E8F','#6C4FD1','#E9A21B']);
+const plano=[['plano-lavanda','#FCFBFF','#DCD5EE'],['plano-durazno','#FFF9F5','#EED8CC'],['plano-menta','#FAFEFD','#CBE3DC']];
+for(const [name,panel,edge] of plano){
+  const [,bg,fg,,accent,,,altBg,altFg]=rows.find(row=>row[0]===name);
+  const sample=document.createElement('article');const heading=document.createElement('h3');
+  heading.textContent=name;sample.append(heading);swatches(sample,['panel','edge'],[panel,edge]);
+  for(const [surface,ink,mark,variant] of [[bg,fg,accent,''],[altBg,altFg,altFg,' alt']]){
+    const card=document.createElement('div');card.className=`plano${variant}`;
+    for(const [role,color] of Object.entries({surface,fg:ink,mark,panel}))card.style.setProperty(`--${role}`,color);
+    const content=document.createElement('div');content.textContent=variant?'Modelo · alterna':'Modelo · base';card.append(content);sample.append(card);
+  }
+  document.querySelector('#plano').append(sample);
+}
+for(const width of [96,140,150,44,46]){
+  const demo=document.createElement('div');demo.textContent=`${width} px `;
+  const bar=document.createElement('span');bar.className='space';bar.style.width=`${width}px`;bar.setAttribute('aria-hidden','true');demo.append(bar);document.querySelector('#space').append(demo);
+}
 </script></main></body></html>
