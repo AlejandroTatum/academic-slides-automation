@@ -74,7 +74,7 @@ An experimental theme becomes proven when a real deck in it passes gate 2.
 
 ## Terminal A4 rehearsal sheet
 
-`themes/terminal-guide.css` implements the selected `design/temas-a4/04-terminal.html`
+`themes/guides/terminal-guide.css` implements the selected `design/temas-a4/04-terminal.html`
 board in `examples/temas-a4/04-terminal.html`. It is independent of the Terminal
 deck, Metro, and the speaker guide generator. The theme is opt-in via
 `body.terminal-guide`; `tg-*` classes distinguish the status strip and readout
@@ -83,9 +83,9 @@ The palette shares `--bg`, `--fg`, `--muted`, and `--a1` with the Terminal deck;
 `--paper` and `--ink` define the script surface. Print uses a named A4 page
 and switches to monochrome without losing the cue hierarchy.
 
-The example links `../../themes/terminal-guide.css` in the skill tree. For an
+The example links `../../themes/guides/terminal-guide.css` in the skill tree. For an
 offline delivery, copy the HTML to the destination root and the CSS into its
-`themes/` folder, then change the link to `themes/terminal-guide.css`. No other
+`themes/guides/` folder, then change the link to `themes/guides/terminal-guide.css`. No other
 stylesheets, font files, or network resources are required.
 
 ## Visual deck components (2026-10-13)
@@ -121,7 +121,7 @@ academic-slides-flow/
 ├── themes/
 │   ├── deportivo.css         # tokens + base slide variants
 │   ├── metro.css
-│   └── terminal-guide.css   # Terminal A4 cue sheet
+│   └── guides/terminal-guide.css   # Terminal A4 cue sheet
 ├── components/               # one HTML snippet + CSS per proven pattern
 │   ├── cover.html
 │   ├── section-divider.html

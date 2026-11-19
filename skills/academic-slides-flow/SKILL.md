@@ -74,7 +74,7 @@ Después de aprobar el esquema, copiá el HTML elegido de `examples/temas-a4/` a
 | `terminal-a4` | `04-terminal.html` | Ensayar una voz con texto grande y señales; cabecera oscura en pantalla y salida monocromática en papel. |
 | `bauhaus-a4` | `05-bauhaus.html` | Ensayar varias voces con una partitura de entradas, pases y silencios. |
 
-Para Terminal, copiá también `themes/terminal-guide.css` a `themes/` dentro de la entrega. Si el HTML queda en la raíz de la entrega, cambiá su `href` de `../../themes/terminal-guide.css` a `themes/terminal-guide.css`. Conservá `body.terminal-guide` y las clases `tg-*`: el HTML abre sin conexión con esa ruta relativa y fuentes del sistema.
+Para Terminal, copiá también `themes/guides/terminal-guide.css` a `themes/guides/` dentro de la entrega. Si el HTML queda en la raíz de la entrega, cambiá su `href` de `../../themes/guides/terminal-guide.css` a `themes/guides/terminal-guide.css`. Conservá `body.terminal-guide` y las clases `tg-*`: el HTML abre sin conexión con esa ruta relativa y fuentes del sistema.
 
 Sustituí el contenido por el del curso. Actualizá valores, escalas y pies en las figuras; cotas y unidades en el plano; campos del cuaderno; y tiempos, señales y contingencias en los guiones. Conservá una lectura clara sin depender del color. Renderizá con `tools/render.sh` y comprobá con `python3 tools/check_deck.py HTML --mode guide --expect 1 --dom` y `pdfinfo` (los cinco ejemplos ocupan una página A4 vertical). En la impresión manual usá A4 vertical, escala 100 %, fondos activados y encabezados/pies del navegador desactivados. Volvé a verificar si cambia la extensión del material.
 
