@@ -16,7 +16,7 @@ The user chooses the mode: `deck` (spoken, 1920×1080) or `guide` (read alone, A
 ## Hard Rules
 
 - Two human gates only: approved outline, then visual review of the PDF. Silence is not approval.
-- Deck themes: proven `deportivo`, `terminal`; `metro-deck` (proven metro look, new on decks); experimental `pizarra`, `editorial`, `bauhaus`, `cuaderno`, `pop`, `retro`, `plano-lavanda`, `plano-durazno`, `plano-menta`. Guide theme: `metro`. Propose one with a reason; say when it is experimental. Any other theme is an explicit experiment, never a silent invention.
+- Deck themes: proven `deportivo`, `terminal`; `metro-deck` (proven metro look, new on decks); experimental `pizarra`, `editorial`, `bauhaus`, `cuaderno`, `pop`, `retro`, `plano-lavanda`, `plano-durazno`, `plano-menta`. Guide themes: proven `metro`; experimental `editorial-a4`, `plano-lavanda-a4`, `cuaderno-a4`, `terminal-a4`, `bauhaus-a4` (independent of the deck themes). Propose one with a reason; say when it is experimental. Any other theme is an explicit experiment, never a silent invention.
 - Body text is ≥ 10.5 pt on guides and ≥ 28 px on decks. Every accent maps to a category the reader can name.
 - Decks are visual. On content slides, make the title a specific source-grounded point, support it with relevant evidence or an example, and choose a visual and composition for what they explain. Covers, section pauses and conclusions have different jobs; see `references/writing.md`. Default: ≤ 3 items and ≤ 30 words per slide, as guiding text (title, one `.lead` line, a short `.desc` per item); the full speech goes in `.notes`. It is a default, not a limit: when the user or the content needs more, mark the slide `data-dense` or run the checker with `--max-items` / `--max-words` (`references/writing.md`).
 - Plan component diversity across the deck, not just within a slide: choose different explanatory structures for different content jobs instead of defaulting to the same diagram or card grid. Changing colors, icons or labels is not structural variety. At outline review, summarize the component mix and explain deliberate repeated structures; at visual review, inspect the sequence for repetitive compositions. Keep useful repetition for comparable material and preserve one coherent theme. See `references/writing.md`.
@@ -44,10 +44,10 @@ The user chooses the mode: `deck` (spoken, 1920×1080) or `guide` (read alone, A
 2. Intake: mode, subject, audience, duration or term list, sources, destination folder.
 3. Deck: turn the duration into slides (about 1 per minute). Propose the theme. Show `catalog/index.html` so the user picks components by sight.
 4. Draft the outline (`component | message | visual | spoken note [| speaker [| m:ss]]`), run `tools/outline.py`, review the component mix and repeated structures, show outline + plan with a brief diversity rationale. Stop for gate 1.
-5. Copy the shell, `themes/deck-base.css` + the theme (or `metro.css` for a guide), `assets/fonts/`, `assets/anim/` for a deck (the shell links it last; never ship an unanimated deck HTML or a separate animated copy), `assets/katex/` if a formula is used, and the components into the destination. No ad-hoc CSS unless it becomes a component.
+5. Copy the shell, `themes/deck-base.css` + the theme (or `metro.css` for a Metro guide; for an experimental A4 guide, copy its self-contained example instead), `assets/fonts/`, `assets/anim/` for a deck (the shell links it last; never ship an unanimated deck HTML or a separate animated copy), `assets/katex/` if a formula is used, and the components into the destination. No ad-hoc CSS unless it becomes a component.
 6. Run `tools/render.sh` and `tools/check_deck.py --mode … --outline … --dom`. Inspect thumbnails individually and as a sequence for structural diversity, hierarchy, purposeful whitespace and content fit; fix accidental emptiness, overflow, empty pages, and density without filling space for its own sake.
 7. Open the PDF in the user's viewer (`setsid -f xdg-open destination/index.pdf`), give the HTML (animated) and PDF paths. Stop for gate 2.
-8. Group talk: build the speaker guide with `tools/speaker_guide.py` as a separate guide, render, check and open it for review.
+8. Group talk: build the speaker guide with `tools/speaker_guide.py` as a separate guide, or adapt `bauhaus-a4` manually if approved; render, check and open it for review.
 9. If praised, harvest the element; a praised experimental theme becomes proven.
 
 ## Plantillas Metro A4
@@ -61,6 +61,20 @@ Después de aprobar el esquema, elegí un ejemplo editable de `examples/guide-te
 - `05-guion-grupal.html`: coordinar turnos, cambios de diapositiva, frases de pase y contingencias.
 
 Copiá el HTML elegido y `plantillas.css` a la carpeta de entrega. Copiá también `themes/metro.css` y `assets/fonts/` según `references/flow.md`, y cambiá `../../themes/metro.css` por `themes/metro.css` en el HTML copiado. Reemplazá el contenido de ejemplo por el material del curso; conservá las etiquetas de categoría, revisá los tiempos y ajustá la numeración. Abrí el HTML localmente o imprimí en A4 vertical, escala 100 %, sin encabezados ni pies del navegador. Verificá con `tools/render.sh` y `python3 tools/check_deck.py ... --mode guide --expect N --dom`: los ejemplos tienen una página, salvo recuperación, que tiene dos. Estas plantillas no cambian `tools/speaker_guide.py`.
+
+## Cinco temas A4 experimentales (no Metro)
+
+Después de aprobar el esquema, copiá **solo** el HTML elegido de `examples/temas-a4/` a la carpeta de entrega. Cada ejemplo es autocontenido: no agregues `metro.css`, `deck-base.css`, ni recursos externos. Los cinco parten de actividades sobre el microclima del patio:
+
+| Tema | Archivo | Cuándo elegirlo |
+|---|---|---|
+| `editorial-a4` | `01-editorial.html` | Explicar un hallazgo con entradilla, columnas y figura de datos. |
+| `plano-lavanda-a4` | `02-plano-lavanda.html` | Enseñar un montaje con dibujo acotado y controles de verificación. |
+| `cuaderno-a4` | `03-cuaderno.html` | Registrar observaciones a mano con croquis, margen Cornell y síntesis. |
+| `terminal-a4` | `04-terminal.html` | Ensayar una voz con texto grande y señales; el fondo oscuro usa más tinta. |
+| `bauhaus-a4` | `05-bauhaus.html` | Ensayar varias voces con una partitura de entradas, pases y silencios. |
+
+Sustituí el contenido por el del curso. Actualizá valores, escalas y pies en las figuras; cotas y unidades en el plano; campos del cuaderno; y tiempos, señales y contingencias en los guiones. Conservá una lectura clara sin depender del color. Renderizá con `tools/render.sh` y comprobá con `python3 tools/check_deck.py HTML --mode guide --expect 1 --dom` y `pdfinfo` (los cinco ejemplos ocupan una página A4 vertical). En la impresión manual usá A4 vertical, escala 100 %, fondos activados y encabezados/pies del navegador desactivados. Volvé a verificar si cambia la extensión del material.
 
 ## Output Contract
 

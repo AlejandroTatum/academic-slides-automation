@@ -1,0 +1,12 @@
+{
+  "title": "Cinco temas A4 · Microclima del patio",
+  "brief": "Tres guías de estudio y dos guiones de ensayo en español, con jerarquías propias y salida A4 vertical.",
+  "feature": "odd/tasks/guide-script-templates.md",
+  "artboards": [
+    { "file": "01-editorial.html", "title": "Editorial · La sombra cambia la lectura", "tradeoff": "Lectura argumental y figura de datos; menos espacio para tomar notas.", "width": 794, "height": 1123 },
+    { "file": "02-plano-lavanda.html", "title": "Plano Lavanda · Estación de lectura", "tradeoff": "Montaje verificable mediante cotas; poco espacio para desarrollo teórico.", "width": 794, "height": 1123 },
+    { "file": "03-cuaderno.html", "title": "Cuaderno · Caminata térmica", "tradeoff": "Registro a mano y preguntas al margen; el croquis no sustituye un plano a escala.", "width": 794, "height": 1123 },
+    { "file": "04-terminal.html", "title": "Terminal · ¿Aire o sensor?", "tradeoff": "Texto grande y señales rápidas; el fondo oscuro consume más tinta.", "width": 794, "height": 1123 },
+    { "file": "05-bauhaus.html", "title": "Bauhaus · Partitura de ensayo", "tradeoff": "Entradas y silencios visibles para tres voces; menos espacio para parlamentos largos.", "width": 794, "height": 1123 }
+  ]
+}
