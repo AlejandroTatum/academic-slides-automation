@@ -7,7 +7,7 @@ S2: «usa gentle desing unas 5 nuevas plantillas como minimo»
 S3: «Actualizar la base visual primero (recomendado)»
 
 ## Tasks
-T1 [S3] Refresh system documentation and board from canonical themes; worker; commit pending.
+T1 [S3] Refresh system documentation and board from canonical themes; worker; done 64cd040.
 T2 [S1,S2] Add five usable templates, canvas manifest and selection guidance; worker; commit pending.
 T3 [S1,S2] Validate PDFs, integration and canvas; parent; commit pending.
 

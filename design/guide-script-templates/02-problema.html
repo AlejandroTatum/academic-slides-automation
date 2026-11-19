@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es" data-mode="guide"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>El denominador cambia</title>
+<style>
+:root{--paper:#F3EFE6;--paper-2:#E9E3D6;--ink:#1B1B1F;--muted:#6A665E;--rule:#CFC7B6;--a:#E4572E;--b:#1F9E8F}
+@page{size:A4 portrait;margin:0}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:10.5pt/1.38 system-ui,sans-serif;print-color-adjust:exact}.page{position:relative;max-width:210mm;margin:auto;padding:16mm 15mm 18mm;border-top:2.2mm solid var(--rule)}header,section{margin-bottom:5mm}.kicker,footer{color:var(--muted);font-family:ui-monospace,monospace}h1{font-size:20pt;line-height:1.1;margin:0}h2{font-size:13pt;margin:0 0 2mm}p,ol{margin:0}ol{padding-inline-start:6mm}li+li{margin-top:4mm}.panel{background:var(--paper-2);padding:4mm;border-inline-start:1.5mm solid var(--accent)}.a{--accent:var(--a)}.b{--accent:var(--b)}.writing{height:18mm;border-bottom:.3mm solid var(--rule)}footer{display:flex;justify-content:space-between;gap:4mm;border-top:.3mm solid var(--rule);padding-top:1.6mm;margin-top:8mm}
+@media screen and (max-width:34rem){.page{padding:4mm}}@media print{.page{height:297mm}footer{position:absolute;bottom:7mm;inset-inline:15mm}}
+</style></head><body><main class="page">
+<header><p class="kicker">Guía de estudio · Probabilidad</p><h1>El denominador cambia</h1></header>
+<section class="panel a"><h2>Enunciado</h2><p>De 40 estudiantes, 16 cursan Álgebra, 20 cursan Estadística y 8 cursan ambas. Se elige un estudiante al azar. Si cursa Álgebra, ¿cuál es la probabilidad de que también curse Estadística?</p></section>
+<section><h2>Resolución paso a paso</h2><ol><li><strong>Restringí el grupo.</strong> La condición «cursa Álgebra» deja 16 casos posibles.</li><li><strong>Contá los casos favorables.</strong> Ocho estudiantes de ese grupo también cursan Estadística.</li><li><strong>Dividí dentro del grupo.</strong> P(Estadística | Álgebra) = 8 ÷ 16 = 0,5 = 50 %.</li></ol></section>
+<section class="panel b"><h2>Comprobación</h2><p>8 ÷ 40 = 20 % es la probabilidad conjunta, no la condicional. Al invertir la condición, el denominador pasa a 20: P(Álgebra | Estadística) = 8 ÷ 20 = 40 %.</p></section>
+<section><h2>Ahora sin mirar</h2><p>Si elegís a alguien que no cursa Álgebra, ¿qué fracción de ese grupo cursa Estadística? Escribí primero los dos conteos.</p><div class="writing" aria-hidden="true"></div></section>
+<footer><span>Probabilidad · Datos hipotéticos</span><span>1 / 1</span></footer>
+</main></body></html>

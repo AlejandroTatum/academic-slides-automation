@@ -1,0 +1,12 @@
+{
+  "title": "Guías de estudio y guiones · Metro A4",
+  "brief": "Cinco documentos imprimibles para estudiar y ensayar en español.",
+  "feature": "odd/tasks/guide-script-templates.md",
+  "artboards": [
+    { "file": "01-comparacion.html", "title": "Media y mediana", "tradeoff": "Dos columnas facilitan el contraste; se apilan en pantallas estrechas.", "width": 794, "height": 1123 },
+    { "file": "02-problema.html", "title": "El denominador cambia", "tradeoff": "La resolución visible modela el método; el último problema queda sin resolver.", "width": 794, "height": 1123 },
+    { "file": "03-recuperacion.html", "title": "Claves sin apuntes", "tradeoff": "La clave separada evita revelar las respuestas; requiere una segunda hoja.", "width": 794, "height": 1123 },
+    { "file": "04-guion-solo.html", "title": "Una encuesta grande no basta", "tradeoff": "Tres tramos cronometrados facilitan el ensayo; hay que recalibrarlos al editar el discurso.", "width": 794, "height": 1123 },
+    { "file": "05-guion-grupal.html", "title": "De la asociación a la hipótesis", "tradeoff": "Los pases explícitos coordinan al grupo; los turnos requieren ensayo conjunto.", "width": 794, "height": 1123 }
+  ]
+}

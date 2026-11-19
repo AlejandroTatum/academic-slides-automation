@@ -50,6 +50,18 @@ The user chooses the mode: `deck` (spoken, 1920×1080) or `guide` (read alone, A
 8. Group talk: build the speaker guide with `tools/speaker_guide.py` as a separate guide, render, check and open it for review.
 9. If praised, harvest the element; a praised experimental theme becomes proven.
 
+## Plantillas Metro A4
+
+Después de aprobar el esquema, elegí un ejemplo editable de `examples/guide-templates/` según la tarea:
+
+- `01-comparacion.html`: contrastar conceptos con los mismos criterios y un caso común.
+- `02-problema.html`: enseñar un procedimiento con pasos, comprobación y práctica.
+- `03-recuperacion.html`: practicar sin apuntes con preguntas y respuestas en hojas separadas.
+- `04-guion-solo.html`: ensayar una exposición individual con tiempos acumulados, señales y recorte.
+- `05-guion-grupal.html`: coordinar turnos, cambios de diapositiva, frases de pase y contingencias.
+
+Copiá el HTML elegido y `plantillas.css` a la carpeta de entrega. Copiá también `themes/metro.css` y `assets/fonts/` según `references/flow.md`, y cambiá `../../themes/metro.css` por `themes/metro.css` en el HTML copiado. Reemplazá el contenido de ejemplo por el material del curso; conservá las etiquetas de categoría, revisá los tiempos y ajustá la numeración. Abrí el HTML localmente o imprimí en A4 vertical, escala 100 %, sin encabezados ni pies del navegador. Verificá con `tools/render.sh` y `python3 tools/check_deck.py ... --mode guide --expect N --dom`: los ejemplos tienen una página, salvo recuperación, que tiene dos. Estas plantillas no cambian `tools/speaker_guide.py`.
+
 ## Output Contract
 
 Return the mode, theme (and whether it is experimental), destination path, outline status and plan, checker stdout, HTML path (animated) and PDF path (a deck always has both), speaker guide path if built, and whether gate 2 is still open. Do not claim the deck is approved.

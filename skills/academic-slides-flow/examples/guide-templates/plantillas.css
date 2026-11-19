@@ -1,0 +1,35 @@
+/* Layouts shared by the five worked templates. Theme tokens come from metro.css. */
+main { max-width: 210mm; margin-inline: auto; }
+.page { border-top: 2.2mm solid var(--rule); }
+.top h1, .top h2 { font-family: var(--head); font-size: 20pt; line-height: 1.1; }
+.top .kicker, .foot { font-size: 10.5pt; }
+h2, h3 { font-family: var(--head); font-size: 13pt; margin-bottom: 2mm; }
+.top h2 { margin: 0; }
+section, .intro, .compare, .timeline { margin-bottom: 5mm; }
+p + p, dt:not(:first-child) { margin-top: 2mm; }
+dt { font-weight: 700; }
+.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4mm; }
+.compare section { margin: 0; }
+.panel { background: var(--paper-2); border-inline-start: 1.5mm solid var(--accent); padding: 4mm; }
+.a { --accent: var(--a); } .b { --accent: var(--b); } .c { --accent: var(--c); }
+.steps { padding-inline-start: 6mm; }
+.steps li + li, .timeline li + li { margin-top: 4mm; }
+.timeline { list-style: none; }
+.time { display: inline-block; font-family: var(--mono); margin-inline-end: 2mm; }
+.writing { height: 18mm; border-bottom: 0.3mm solid var(--rule); }
+a { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.foot { gap: 4mm; }
+@media screen {
+  .page { width: 100%; height: auto; min-height: 0; overflow: visible; padding: clamp(4mm, 5vw, 15mm); }
+  .page + .page { margin-top: 8mm; }
+  .foot { position: static; margin-top: 8mm; }
+}
+@media screen and (max-width: 34rem) {
+  .compare { grid-template-columns: 1fr; }
+  .time { display: block; }
+}
+@media print {
+  .page:last-child { break-after: auto; }
+  section, .timeline li { break-inside: avoid; }
+}
