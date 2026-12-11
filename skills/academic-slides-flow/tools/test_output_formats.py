@@ -49,13 +49,24 @@ class DeckHtmlIsAnimated(unittest.TestCase):
         css = read("assets/anim/anim.css")
         keyframes = re.search(r"@keyframes anim-rise-title\s*\{\s*from\s*\{([^}]*)\}\s*to\s*\{([^}]*)\}\s*\}", css)
         self.assertIsNotNone(keyframes)
-        self.assertIn("clip-path: inset(-30% 0 100% 0)", keyframes.group(1))
-        self.assertIn("clip-path: inset(-30% 0 -30% 0)", keyframes.group(2))
+        # Top/bottom -30% keep tildes and accents; a negative horizontal inset keeps italic accents unclipped.
+        self.assertRegex(keyframes.group(1), r"clip-path: inset\(-30% (-\d+%) 100% \1\)")
+        self.assertRegex(keyframes.group(2), r"clip-path: inset\(-30% (-\d+%) -30% \1\)")
 
     def test_animation_script_is_plain_js_and_skips_print(self):
         js = read("assets/anim/anim.js")
         self.assertNotIn("<script", js)
         self.assertIn("if (PRINT) return;", js)
+
+    def test_theme_motion_token_drives_body_data_motion(self):
+        js = read("assets/anim/anim.js")
+        css = read("assets/anim/anim.css")
+        self.assertIn('getComputedStyle(document.documentElement).getPropertyValue("--motion")', js)
+        self.assertIn("document.body.dataset.motion = motion", js)
+        self.assertLess(js.index("if (PRINT) return;"), js.index("document.body.dataset.motion"))
+        for motion in ("sweep", "line", "type", "chalk", "fade", "shape", "ink", "pop", "window", "plot"):
+            self.assertIn(f'"{motion}"', js, motion)
+            self.assertIn(f'[data-motion="{motion}"]', css, motion)
 
 
 if __name__ == "__main__":
