@@ -1,7 +1,8 @@
 <!-- component: icon-row | deck, every theme | needs icon-sprite (or a tools/icons.py sprite)
      Icons in color tiles with a 1-3 word label and an optional guiding line (.desc, up to 6 words). Default 3; add <li> when the slide needs more (see writing.md).
      Accent order is a1, a2, a3 and repeats; each position is a category the reader can name.
-     Pick the icon that names the idea, not a loose metaphor: tools/icons.py search WORD. -->
+     Pick the icon that names the idea, not a loose metaphor: tools/icons.py search WORD.
+     Distributions: top (default, demo), center; split and split rev with 3 short labels. -->
 <style>
   :where(.icon-row) { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 64px; }
   :where(.icon-row li) { display: flex; flex-direction: column; align-items: center; gap: 36px; font-size: 46px; font-weight: 600; text-align: center; }

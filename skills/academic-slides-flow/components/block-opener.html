@@ -6,7 +6,8 @@
      .opener-mark   on an .alt slide (cover): a huge outlined glyph, decorative, aria-hidden.
      .block-split   a full-height color panel (--blk, default a2) with the role, title and lead on the left
                     and the slide's real content (a frame, a figure) on the right in .block-main.
-     Category color: the panel color is the block's category (a1 theory and design, a2 implementation, a3 quality). -->
+     Category color: the panel color is the block's category (a1 theory and design, a2 implementation, a3 quality).
+     Distribution: its own; block-split is a left panel + right content split and takes no deck-base distribution class. -->
 <style>
   :where(.block-role) { align-self: flex-start; padding: 10px 26px; border: 3px solid currentColor; border-radius: 999px; color: inherit; }
   .slide.alt > .opener-mark { position: absolute; z-index: 0; right: 90px; bottom: 100px; margin: 0; font: var(--dw) 300px/.8 var(--display); letter-spacing: var(--ls);

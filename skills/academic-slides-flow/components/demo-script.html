@@ -8,7 +8,8 @@
                    (click selects all) and the expected output in .expect-row.
      Optional .demo-backup: crisp backup captures (use .browser-frame from evidence-frame) for when the demo fails.
      --k picks the category accent (.k1 .k2 .k3; default a2). Put the pre-demo checklist in .notes.
-     Mark the slide data-dense: the script is the content. Never write real passwords: use ••• . -->
+     Mark the slide data-dense: the script is the content. Never write real passwords: use ••• .
+     Distribution: top (default, demo); for split, wrap the link, steps and command in one <div>. -->
 <style>
   :where(.demo-link) { --k: var(--a2); align-self: flex-start; display: inline-flex; align-items: center; gap: 22px; padding: 14px 38px 14px 16px; border-radius: 999px;
     background: var(--k); color: var(--dot-fg, var(--bg)); font: 700 34px/1.2 var(--mono); text-decoration: none; box-shadow: 8px 8px 0 color-mix(in srgb, var(--k) 25%, transparent); }
@@ -26,7 +27,7 @@
   :where(.demo-script .expect.no) { color: var(--k); }
   :where(.demo-backup) { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
   :where(.demo-backup .backup-tag) { font: 700 24px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  :where(.demo-cmd) { --k: var(--a3); display: flex; flex-direction: column; border: 4px solid var(--k); border-radius: 18px; overflow: hidden;
+  :where(.demo-cmd) { --k: var(--a3); display: flex; flex-direction: column; flex-shrink: 0; /* never collapse silently: an over-full slide must show as overflow */ border: 4px solid var(--k); border-radius: 18px; overflow: hidden;
     background: color-mix(in srgb, var(--fg) 88%, #000); color: var(--bg); box-shadow: 12px 12px 0 color-mix(in srgb, var(--k) 22%, transparent); }
   :where(.demo-cmd.k1) { --k: var(--a1); } :where(.demo-cmd.k2) { --k: var(--a2); }
   :where(.demo-cmd .cmd-bar) { display: flex; align-items: center; gap: 16px; padding: 8px 26px; background: var(--k); color: var(--dot-fg, var(--bg));
@@ -40,7 +41,7 @@
 </style>
 <section class="slide" id="demo-en-vivo" data-dense>
   <p class="kicker">Demo en vivo · ejemplo ilustrativo</p>
-  <h1 class="title sm">Demo: crear un recurso y repetirlo</h1>
+  <h1 class="title sm">Demo: crear y repetir</h1>
   <a class="demo-link fx" href="http://127.0.0.1:8000/docs/" target="_blank" rel="noopener"><span class="go"></span>Abrir Swagger · 127.0.0.1:8000/docs/</a>
   <ol class="demo-script">
     <li class="fx"><b class="pin">1</b><span class="step-line"><span class="verb">POST</span>/api/v1/items/</span><span class="expect ok">201</span><code class="body">{"nombre": "demo"}</code></li>

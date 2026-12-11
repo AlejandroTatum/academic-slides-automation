@@ -3,7 +3,8 @@
      One row per person: initials avatar (.avatar, display font), first name (.name), a bar scaled to the main
      metric (--w, a percentage of the largest) and the figures (.nums with <b>). Initials, not photos: nothing to
      license. Rows are neutral; .k1 .k2 .k3 color an avatar when the color already means something in the deck
-     (here the speaker block). 3-5 rows: mark the slide data-dense when there are more than 3. -->
+     (here the speaker block). 3-5 rows: mark the slide data-dense when there are more than 3.
+     Distributions: top (default, demo), split, split rev. -->
 <style>
   :where(.avatar-cards) { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
   :where(.avatar-cards li) { --k: color-mix(in srgb, var(--fg) 55%, var(--bg)); display: grid; grid-template-columns: 92px 190px minmax(0, 1fr) auto; align-items: center; column-gap: 24px;

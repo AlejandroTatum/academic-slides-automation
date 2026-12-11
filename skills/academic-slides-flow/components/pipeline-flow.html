@@ -5,9 +5,10 @@
      A triangle joins the stages. Modifiers: .k1 .k2 .k3 color a stage by category (default a1);
      .pass fills the stage (the success exit); .gate gives .lbl the size of a status code (add a .code line with
      the stable error code). Sizes: .slim (one-line stages with a .pin, for a strip under a figure) and .big (fills a closing slide).
-     3-5 stages; keep .lbl to 1-3 words. The transitions between stages are spoken, in .notes. -->
+     3-5 stages; keep .lbl to 1-3 words. The transitions between stages are spoken, in .notes.
+     Distributions: center (demo), top. -->
 <style>
-  :where(.pipeline-flow) { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 64px; }
+  :where(.pipeline-flow) { align-self: stretch; list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 64px; }
   :where(.pipeline-flow .stage) { --node: var(--a1); position: relative; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 26px 24px 30px;
     border-top: 14px solid var(--node); background: color-mix(in srgb, var(--node) 10%, transparent); }
   :where(.pipeline-flow .stage.k2) { --node: var(--a2); } :where(.pipeline-flow .stage.k3) { --node: var(--a3); }
@@ -28,7 +29,7 @@
   :where(.pipeline-flow .stage.pass) { background: var(--node); color: var(--dot-fg, var(--bg)); }
   :where(.pipeline-flow .stage.pass .tag, .pipeline-flow .stage.pass .lbl) { color: inherit; }
 </style>
-<section class="slide" id="camino">
+<section class="slide center" id="camino">
   <p class="kicker">Ejemplo ilustrativo · Petición HTTP</p>
   <h1 class="title sm">Una petición cruza tres etapas</h1>
   <ol class="pipeline-flow">

@@ -2,7 +2,8 @@
      One numbered code block beside the lines that matter. Each <span> is one code
      line (numbered by CSS); span.hl highlights a line a note explains. Each
      .code-note points at its line with data-line. Accent 1 identifies the code;
-     notes explain behavior rather than decorate syntax. Keep lines under ~32 chars. -->
+     notes explain behavior rather than decorate syntax. Keep lines under ~32 chars.
+     Distribution: top (default, demo); code and notes need the full width. -->
 <style>
   :where(.deck-annotated-code .code-example) { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.25fr 1fr; gap: 64px; }
   :where(.deck-annotated-code .code-block) { margin: 0; padding: 44px 48px; display: flex; flex-direction: column; justify-content: center; border-left: 10px solid var(--a1); background: color-mix(in srgb, var(--fg) 7%, transparent); font: 500 36px/1.6 var(--mono); white-space: pre; overflow: hidden; counter-reset: ln; }

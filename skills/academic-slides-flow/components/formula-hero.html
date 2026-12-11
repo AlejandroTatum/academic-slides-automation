@@ -1,7 +1,8 @@
 <!-- component: formula-hero | deck, every theme | needs assets/katex
      One large formula and up to 3 annotated symbols. The symbol color links the formula to its meaning.
      Paths are relative to the deck root; copy assets/katex/ with the deck.
-     Write TeX in data-tex. \htmlClass{p1}{x} colors a symbol with --a1 (p2 -> --a2, p3 -> --a3). -->
+     Write TeX in data-tex. \htmlClass{p1}{x} colors a symbol with --a1 (p2 -> --a2, p3 -> --a3).
+     Distributions: center (demo), top. -->
 <style>
   :where(.formula-hero) { display: flex; flex-direction: column; align-items: center; gap: 64px; }
   :where(.formula-hero .tex) { font-size: 150px; line-height: 1; }
@@ -15,7 +16,7 @@
 </style>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <script src="assets/katex/katex.min.js"></script>
-<section class="slide" id="formula">
+<section class="slide center" id="formula">
   <p class="kicker">Ley de Little</p>
   <div class="formula-hero">
     <div class="tex" data-tex="\htmlClass{p1}{L} = \htmlClass{p2}{\lambda}\,\htmlClass{p3}{W}"></div>

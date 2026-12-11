@@ -2,7 +2,8 @@
      Source: deck "Sumativa 1 DBP (2026-11-10)", slide 4.
      A process that builds on itself as ascending cards: the step number (.n), a display .lbl and a short .desc.
      Each card is taller than the last (set --r from 0 to 4 on every li) and the row aligns at the bottom, so the
-     ladder reads left to right as progress. 4-5 steps, one category color (--k, default a1). Mark data-dense at 5. -->
+     ladder reads left to right as progress. 4-5 steps, one category color (--k, default a1). Mark data-dense at 5.
+     Distribution: top (default, demo); the ladder needs the full width. -->
 <style>
   :where(.stair-steps) { --k: var(--a1); list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 20px; align-items: end; }
   :where(.stair-steps li) { --r: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; min-height: calc(250px + var(--r) * 52px); padding: 26px 22px 30px;

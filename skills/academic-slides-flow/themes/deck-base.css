@@ -18,8 +18,9 @@
 }
 
 * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: var(--body); color: var(--fg); }
-p { font-size: 32px; line-height: 1.3; margin: 0; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: var(--body); color: var(--fg);
+  font-kerning: normal; font-variant-ligatures: common-ligatures; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+p { font-size: 32px; line-height: 1.38; margin: 0; text-wrap: pretty; }
 #stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
 
 .slide { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 44px;
@@ -30,12 +31,36 @@ p { font-size: 32px; line-height: 1.3; margin: 0; }
 .slide > * { position: relative; z-index: 1; }
 .notes { display: none; }
 
+/* Distributions: one class on .slide picks how the header (.kicker .title .lead) and the content share the canvas.
+   top (default)  content slides: the header stays at the same top position on every slide and the content
+                  block is centered in the remaining space, so flipping slides never makes the title jump.
+   split          header column on the left (38%), content on the right, centered.
+   split rev      content on the left, header column on the right.
+   center         centered composition (question, big number, formula): centered both ways, text centered.
+   .slide.alt stays fully centered (cover, section, question). split expects ONE content element after the
+   header: wrap several in a <div>. A slide without a .kicker or .title child (block-split) keeps its own layout. */
+.slide:not(.alt, .center, .split):has(> .kicker, > .title) { justify-content: flex-start; }
+.slide:not(.alt, .center, .split) > :is(.kicker, .title, .lead) + :not(.kicker, .title, .lead, .notes, .foot) { margin-top: auto; }
+.slide:not(.alt, .center, .split):has(> .kicker, > .title) > :not(.notes, .foot):not(:has(~ :not(.notes, .foot))) { margin-bottom: auto; }
+.slide.center { justify-content: center; align-items: center; text-align: center; }
+.slide.split { display: grid; grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); grid-template-rows: auto auto auto 1fr;
+  column-gap: 96px; row-gap: 0; align-content: stretch; }
+.slide.split > :not(.kicker, .title, .lead, .notes, .foot) { grid-column: 2; grid-row: 1 / -1; align-self: center; min-width: 0; }
+.slide.split > :is(.kicker, .title, .lead) { grid-column: 1; align-self: start; }
+.slide.split > .kicker { grid-row: 1; }
+.slide.split > .title { grid-row: 2; }
+.slide.split > .lead { grid-row: 3; }
+.slide.split > :is(.title, .lead) { margin-top: 44px; }
+.slide.split.rev { grid-template-columns: minmax(0, 62fr) minmax(0, 38fr); }
+.slide.split.rev > :not(.kicker, .title, .lead, .notes, .foot) { grid-column: 1; }
+.slide.split.rev > :is(.kicker, .title, .lead) { grid-column: 2; }
+
 .kicker { margin: 0; font: 600 26px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--a1); }
 .title { margin: 0; font-family: var(--display); font-weight: var(--dw); font-size: 104px; line-height: 1.04;
-  text-transform: var(--tt); letter-spacing: var(--ls); max-width: 1560px; }
+  text-transform: var(--tt); letter-spacing: var(--ls); max-width: 1560px; text-wrap: balance; }
 .title.xl { font-size: 128px; }
 .title.sm { font-size: 86px; }
-.lead { font-size: 40px; color: var(--muted); }
+.lead { font-size: 40px; line-height: 1.32; color: var(--muted); max-width: 1440px; text-wrap: pretty; }
 .alt .lead { color: inherit; opacity: .8; }
 .a { color: var(--a1); }
 

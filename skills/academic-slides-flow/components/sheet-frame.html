@@ -5,12 +5,14 @@
      filled (.on), or a legend for the pins. Numbered .pin.abs badges (evidence-frame) mark up to four key
      spots by left/top percentages of the image: the wrapper .fit shrinks to the image so percentages hold.
      Set the image height with --fig-h on the figure (default 640px); wide diagrams are limited by width instead.
-     Legend text and tabs count as visible words: keep them short. --k picks the category (.k1 .k2 .k3; default a1). -->
+     Legend text and tabs count as visible words: keep them short. --k picks the category (.k1 .k2 .k3; default a1).
+     Distributions: split rev (demo), split, top. -->
 <style>
   :where(.sheet-frame) { --k: var(--a1); --fig-h: 640px; flex: 0 1 auto; margin: 0; display: flex; flex-direction: column; min-width: 0; min-height: 0; border: 4px solid var(--k); background: var(--bg); box-shadow: 14px 14px 0 color-mix(in srgb, var(--k) 22%, transparent); }
   :where(.sheet-frame.k2) { --k: var(--a2); } :where(.sheet-frame.k3) { --k: var(--a3); }
   :where(.sheet-frame .sheet) { flex: 0 1 auto; display: grid; place-items: center; padding: 14px; background: #fff; }
   :where(.sheet-frame .fit) { position: relative; max-width: 100%; }
+  :where(.sheet-frame .fit > svg) { display: block; max-width: 100%; height: auto; max-height: var(--fig-h); }
   :where(.sheet-frame .fit img) { display: block; width: auto; height: auto; max-width: 100%; max-height: var(--fig-h); }
   :where(.sheet-frame .sheet-title) { flex: none; display: flex; align-items: stretch; border-top: 4px solid var(--k); font: 600 24px/1.2 var(--mono); }
   :where(.sheet-frame .sheet-title > *) { display: flex; align-items: center; gap: 16px; padding: 10px 26px; border-right: 3px solid color-mix(in srgb, var(--k) 45%, transparent); white-space: nowrap; }
@@ -24,7 +26,7 @@
   :where(.sheet-frame .legend span) { display: inline-flex; align-items: center; gap: 10px; }
   :where(.sheet-frame .legend .pin) { width: 38px; height: 38px; margin: 0; font-size: 22px; --pin: var(--k); }
 </style>
-<section class="slide" id="lamina">
+<section class="slide split rev" id="lamina">
   <p class="kicker">Arquitectura · ejemplo ilustrativo</p>
   <h1 class="title sm">Una lámina con bloque de título</h1>
   <figure class="sheet-frame fx" style="--fig-h: 520px">

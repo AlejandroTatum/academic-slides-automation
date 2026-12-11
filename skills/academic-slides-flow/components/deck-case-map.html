@@ -3,7 +3,8 @@
      Nodes are tall cards that fill the slide body: .case-role names the kind of
      actor, strong names it, p says what it contributes. Link labels state each
      relationship; accents identify the actors. Optional .case-tag (a short status chip at the foot of a
-     node, e.g. "Implementado", "Parcial"; source: deck "Sumativa 1 DBP (2026-11-10)", slide 3). -->
+     node, e.g. "Implementado", "Parcial"; source: deck "Sumativa 1 DBP (2026-11-10)", slide 3).
+     Distribution: top (default, demo) only; the five-column map needs the full width. -->
 <style>
   :where(.deck-case-map .case-map) { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 160px minmax(0, 1fr) 160px minmax(0, 1fr); align-items: stretch; gap: 16px; }
   :where(.deck-case-map .case-node) { --node: var(--a1); display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 44px 40px; border-top: 14px solid var(--node); background: color-mix(in srgb, var(--node) 10%, transparent); }

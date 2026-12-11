@@ -1,6 +1,7 @@
 <!-- component: flow-steps | deck, every theme
      A process as numbered steps with arrows. Default 3; up to 5 fit the canvas.
-     Each label is 1-2 words plus an optional guiding line (.desc, up to 6 words). The transitions are spoken, in .notes. -->
+     Each label is 1-2 words plus an optional guiding line (.desc, up to 6 words). The transitions are spoken, in .notes.
+     Distributions: split (demo) and split rev with up to 3 steps; top and center with up to 5. -->
 <style>
   :where(.flow-steps) { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 96px; }
   :where(.flow-steps li) { position: relative; display: flex; flex-direction: column; align-items: center; gap: 28px; font-size: 46px; font-weight: 600; text-align: center; }
@@ -12,7 +13,7 @@
   :where(.flow-steps li:not(:last-child))::after { content: "→"; position: absolute; right: -48px; top: 38px; transform: translateX(50%);
     font-size: 80px; line-height: 1; color: var(--muted); }
 </style>
-<section class="slide" id="ciclo">
+<section class="slide split" id="ciclo">
   <p class="kicker">03 · Proceso</p>
   <h1 class="title sm">Ciclo de un proceso</h1>
   <ol class="flow-steps">
