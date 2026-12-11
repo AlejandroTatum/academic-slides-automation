@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -293,7 +294,10 @@ def anchor_lines(doc: Collected) -> list[str]:
 
 
 def dom_overflow(html_path: Path) -> list[str]:
+    # Measure the settled layout: entrance animations (assets/anim, per-theme --motion) would otherwise be
+    # caught mid-flight at load and report slides that never overflow once they finish.
     script = """
+<style>*, *::before, *::after { animation: none !important; transition: none !important; }</style>
 <script>
 addEventListener('load', () => {
   const mode = document.documentElement.dataset.mode || '';
@@ -333,10 +337,12 @@ addEventListener('load', () => {
     with tempfile.TemporaryDirectory() as tmp:
         copy = Path(tmp) / "check.html"
         copy.write_text(text, encoding="utf-8")
+        # Brave first (the documented renderer); any installed Chromium runs the same headless DOM check.
+        browser = next((b for b in ("brave", "chromium", "google-chrome-stable", "google-chrome") if shutil.which(b)), "brave")
         try:
             proc = subprocess.run(
                 [
-                    "brave",
+                    browser,
                     "--headless=new",
                     "--disable-gpu",
                     "--virtual-time-budget=4000",
@@ -351,7 +357,7 @@ addEventListener('load', () => {
         except (OSError, subprocess.TimeoutExpired) as exc:
             return [f"overflow: error {exc.__class__.__name__}"]
     if proc.returncode != 0 and "check-report" not in proc.stdout:
-        return [f"overflow: error brave exit {proc.returncode}"]
+        return [f"overflow: error {browser} exit {proc.returncode}"]
     match = re.search(r'<pre id="check-report">(.*?)</pre>', proc.stdout, re.S)
     if not match:
         return ["overflow: error no report"]

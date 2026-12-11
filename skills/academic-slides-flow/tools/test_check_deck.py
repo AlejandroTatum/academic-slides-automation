@@ -333,6 +333,20 @@ html, body { font-size: 10.5pt; }"""
         self.assertEqual(proc.returncode, 0, proc.stdout)
         self.assertIn("overflow: pass\n", proc.stdout)
 
+    def test_dom_overflow_measures_the_settled_layout_not_an_entrance_animation(self):
+        html = """<!DOCTYPE html><html data-mode="deck"><head>
+<link rel="stylesheet" href="themes/t.css">
+</head><body>
+<section class="slide" id="s1"><p class="title">Hola</p></section>
+</body></html>"""
+        css = """p { font-size: 32px; }
+.slide { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+.title { animation: enter 5s both; }
+@keyframes enter { from { translate: -3000px 0; } to { translate: none; } }"""
+        proc, _ = run(html, "--mode", "deck", "--expect", "1", "--dom", files={"themes/t.css": css})
+        self.assertEqual(proc.returncode, 0, proc.stdout)
+        self.assertIn("overflow: pass\n", proc.stdout)
+
     def test_usage_without_count(self):
         proc, _ = run(GUIDE_OK, "--mode", "guide")
         self.assertEqual(proc.returncode, 2)
