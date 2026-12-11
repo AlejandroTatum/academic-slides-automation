@@ -1,0 +1,550 @@
+<!-- component: mascot-sprite | deck, every theme
+     The original character cast (references/characters.md): Pingo, Salchi, Capi, Lechu. Paste this sprite
+     once, right after <body> (next to icon-sprite), and draw a character with
+       <svg class="mascot m" viewBox="0 0 200 200" role="img" aria-label="Pingo señala"><use href="#m-pingo-point"/></svg>
+     Salchi's stretch and sniff are wide: viewBox="0 0 300 200" plus class wide (see components/mascot.html).
+     Symbols: m-pingo-point m-pingo-think m-pingo-warn m-pingo-cheer m-pingo-ask
+              m-salchi-stretch m-salchi-sit m-salchi-sniff
+              m-capi-calm m-capi-ask m-capi-recap
+              m-lechu-define m-lechu-point m-lechu-wow
+     Color: only custom properties, inherited from the <svg class="mascot"> into the <use> clone, so every theme
+     recolors Salchi, Capi and Lechu. Set them on .mascot (or a parent) to override:
+       --m-ink      outlines, eyes, dark parts      default var(--fg)
+       --m-body     body fill                       default a tint of ink on belly
+       --m-belly    belly, face, eye shine, paper   default var(--bg)
+       --m-accent   scarf, collar, fruit, sign      default var(--a1)
+       --m-accent2  beak, feet, tag, leaf, ribbon   default var(--a2)
+     Pingo keeps a fixed natural palette in every theme (D9): blue-black #1C2230 body with #2B3345 flipper and back
+     planes, cream #FBF8F1 face and belly, orange #F29A2E beak and feet (#D9771C underside), #141821 eyes, pink
+     cheeks, #11141B outline. Only his scarf, its tassel, the «¡Ojo!» sign and the «?» follow --m-accent.
+       --m-rim      light rim around Pingo's silhouette. Default: computed from --m-surface (the slide color behind
+                    him, default var(--bg); components/mascot.html sets var(--alt-bg) on .slide.alt): an off-white
+                    rim when that color is dark (oklch L < .6: terminal, pizarra, dark or saturated .alt slides),
+                    transparent on light slides. Set --m-rim: transparent (or a color) on .mascot to override.
+     Motion hooks (screen only, set by components/mascot.html): --m-blink names the blink keyframes on .m-eyes,
+     --m-nudge the pointing keyframes on .m-arm. Unset = no animation, which is the print state.
+     Salchi's length: --len (1 = normal, up to 3) scales the middle body (.m-mid) and moves the front half (.m-front)
+     by 120 viewBox units per extra length, so the dog grows to the right. With components/mascot.html the box grows
+     with him (class wide + preserveAspectRatio="xMinYMax meet"); without it, leave room on the right.
+     The <style> below styles the symbols themselves; its selectors match the symbol parts, so they keep working
+     inside the <use> clones. Page selectors such as ".mascot .m-eyes" do not reach inside: use the properties. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <style>
+    .m-c { --mi: var(--m-ink, var(--fg, #1D1D22)); --mb: var(--m-belly, var(--bg, #FFFBF2));
+      --ma: var(--m-accent, var(--a1, #E4572E)); --ma2: var(--m-accent2, var(--a2, #1F9E8F));
+      --msh: color-mix(in srgb, var(--mi) 42%, var(--mbody)); stroke-linejoin: round; stroke-linecap: round; }
+    /* Pingo keeps natural penguin colors in every theme (D9): never derived from --fg/--bg. Only the scarf, its
+       tassel and the sign follow --m-accent, lifted to lightness .52 so a dark accent (retro navy) never melts into
+       his blue-black body; a near-black, grey accent (terminal .alt) becomes a light tint of itself. */
+    .m-c.m-pingo { --mi: #11141B; --mb: #FBF8F1;
+      --p-back: #1C2230; --p-plane: #2B3345; --p-belly: #FBF8F1; --p-shade: #E6DED0;
+      --p-beak: #F29A2E; --p-beak2: #D9771C; --p-eye: #141821; --p-cheek: #F4A6A8;
+      --p-scarf: oklch(from var(--ma) max(l, .52, clamp(0, (.35 - l) * 100 - c * 400, .82)) c h); --p-scarf2: oklch(from var(--p-scarf) calc(l - .11) c h);
+      --p-rim: var(--m-rim, oklch(from var(--m-surface, var(--bg, #FFFFFF)) .96 .012 90 / clamp(0, (.6 - l) * 25, 1))); }
+    .m-pingo .pk { fill: var(--p-back); } .m-pingo .pp { fill: var(--p-plane); } .m-pingo .pw { fill: var(--p-belly); }
+    .m-pingo .ps { fill: var(--p-shade); } .m-pingo .po { fill: var(--p-beak); } .m-pingo .po2 { fill: var(--p-beak2); }
+    .m-pingo .pe { fill: var(--p-eye); } .m-pingo .pc { fill: var(--p-cheek); } .m-pingo .nf { fill: none; }
+    .m-pingo .sc { fill: var(--p-scarf); } .m-pingo .sc2 { fill: var(--p-scarf2); }
+    .m-pingo .sf { fill: none; stroke: var(--p-scarf); stroke-width: 3.5; }
+    .m-pingo .rim { fill: var(--p-rim); stroke: var(--p-rim); stroke-width: 13; }
+    .m-salchi { --mbody: var(--m-body, color-mix(in srgb, var(--mi) 26%, var(--mb))); }
+    .m-capi { --mbody: var(--m-body, color-mix(in srgb, var(--mi) 17%, var(--mb))); }
+    .m-lechu { --mbody: var(--m-body, color-mix(in srgb, var(--mi) 34%, var(--mb))); }
+    .m-c .o { stroke: var(--mi); stroke-width: 5; }
+    .m-c .bd { fill: var(--mbody); } .m-c .sh { fill: var(--msh); } .m-c .be { fill: var(--mb); }
+    .m-c .ink { fill: var(--mi); } .m-c .ac { fill: var(--ma); } .m-c .ac2 { fill: var(--ma2); }
+    .m-c .ck { fill: color-mix(in srgb, var(--ma) 40%, var(--mb)); }
+    .m-c .ln { fill: none; stroke: var(--mi); stroke-width: 5; }
+    .m-c .lt { fill: none; stroke: var(--mi); stroke-width: 3.5; }
+    .m-c .lb { fill: none; stroke: var(--mb); stroke-width: 4; }
+    .m-c .la { fill: none; stroke: var(--ma); stroke-width: 5; }
+    .m-c .tx { fill: var(--mb); font: 800 22px/1 var(--display, sans-serif); text-anchor: middle; }
+    .m-c .q { fill: var(--ma); stroke: var(--mi); stroke-width: 3; paint-order: stroke; font: 900 64px/1 var(--display, sans-serif); text-anchor: middle; }
+    .m-pingo .q { fill: var(--p-scarf); }
+    .m-pingo .tx { fill: oklch(from var(--p-scarf) clamp(.17, (.72 - l) * 100, .98) .01 90); }
+    .m-c .m-eyes { transform-box: fill-box; transform-origin: center; animation: var(--m-blink, none) 5.2s ease-in-out infinite; }
+    .m-c .m-arm { transform-box: view-box; transform-origin: var(--ox) var(--oy); animation: var(--m-nudge, none) 1.6s ease-in-out infinite; }
+    .m-c .m-mid { transform-box: view-box; transform-origin: 70px 0; transform: scaleX(var(--len, 1)); }
+    .m-c .m-mid .ln { stroke-linecap: butt; }
+    .m-c .m-front { transform: translateX(calc((var(--len, 1) - 1) * 120px)); }
+  </style>
+
+  <!-- ===== Pingo: penguin with a scarf, the main guide. Fixed natural palette (D9); only the scarf,
+       its tassel and the «¡Ojo!» sign take the theme accent; .rim is the light outline for dark slides. ===== -->
+  <symbol id="m-pingo-point" viewBox="0 0 200 200" overflow="visible">
+    <g class="m-c m-pingo">
+      <g class="rim">
+      <path d="M100 24 C139 24 161 60 161 108 C161 157 140 185 100 185 C60 185 39 157 39 108 C39 60 61 24 100 24 Z"/>
+      <path d="M50 108 C32 124 28 146 36 160 C44 152 50 136 54 122 Z"/>
+      <ellipse cx="80" cy="185" rx="16" ry="7"/>
+      <ellipse cx="120" cy="185" rx="16" ry="7"/>
+      <path d="M98 26 C93 14 103 8 109 17" style="fill:none"/>
+      </g>
+      <path class="pp o" d="M50 108 C32 124 28 146 36 160 C44 152 50 136 54 122 Z"/>
+      <g class="m-arm" style="--ox:150px;--oy:116px">
+      <path class="rim" d="M146 106 C166 96 184 88 196 86 C199 94 191 103 177 111 C167 117 157 123 150 128 Z"/>
+      <path class="pp o" d="M146 106 C166 96 184 88 196 86 C199 94 191 103 177 111 C167 117 157 123 150 128 Z"/>
+      </g>
+      <ellipse class="po" cx="80" cy="185" rx="16" ry="7"/>
+      <path class="po2" d="M65 186.5 A15 5.5 0 0 0 95 186.5 Z"/>
+      <ellipse class="o nf" cx="80" cy="185" rx="16" ry="7"/>
+      <ellipse class="po" cx="120" cy="185" rx="16" ry="7"/>
+      <path class="po2" d="M105 186.5 A15 5.5 0 0 0 135 186.5 Z"/>
+      <ellipse class="o nf" cx="120" cy="185" rx="16" ry="7"/>
+      <path class="pk o" d="M100 24 C139 24 161 60 161 108 C161 157 140 185 100 185 C60 185 39 157 39 108 C39 60 61 24 100 24 Z"/>
+      <path class="pp" d="M70 36 C52 52 45 78 45 108 C45 134 50 152 60 166 C55 146 54 126 55 106 C56 80 61 56 70 36 Z"/>
+      <path class="pw" d="M100 58 C106 44 134 40 140 62 C146 84 132 100 112 104 C106 105 102 108 100 112 C98 108 94 105 88 104 C68 100 54 84 60 62 C66 40 94 44 100 58 Z"/>
+      <ellipse class="pw" cx="100" cy="146" rx="42" ry="34"/>
+      <path class="ps" d="M62 160 C70 174 84 180 100 180 C116 180 130 174 138 160 C126 170 114 173 100 173 C86 173 74 170 62 160 Z"/>
+      <path class="ln" d="M98 26 C93 14 103 8 109 17"/>
+      <g class="m-eyes">
+      <ellipse class="pe" cx="89" cy="76" rx="9.5" ry="12"/>
+      <ellipse class="pe" cx="121" cy="76" rx="9.5" ry="12"/>
+      <circle class="pw" cx="92.4" cy="71.2" r="3.8"/>
+      <circle class="pw" cx="124.4" cy="71.2" r="3.8"/>
+      <circle class="pw" cx="85.4" cy="81.4" r="1.6"/>
+      <circle class="pw" cx="117.4" cy="81.4" r="1.6"/>
+      </g>
+      <path class="lt" d="M110 57 Q120 51 131 56"/>
+      <ellipse class="pc" cx="72" cy="94" rx="7.5" ry="4.5"/>
+      <ellipse class="pc" cx="134" cy="94" rx="7.5" ry="4.5"/>
+      <path class="po" d="M89 90 C95 85 109 85 115 90 C112 98 107 103 102 103 C97 103 92 98 89 90 Z"/>
+      <path class="po2" d="M91.5 95 C98 98.5 106 98.5 112.5 95 C110 100 106 103 102 103 C98 103 94 100 91.5 95 Z"/>
+      <path class="o nf" d="M89 90 C95 85 109 85 115 90 C112 98 107 103 102 103 C97 103 92 98 89 90 Z" style="stroke-width:3.5"/>
+      <path class="sc" d="M43 106 C76 120 124 120 157 106 L159 122 C124 138 76 138 41 122 Z"/>
+      <path class="sc2" d="M42 115 C76 131 124 131 158 115 L159 122 C124 138 76 138 41 122 Z"/>
+      <path class="o nf" d="M43 106 C76 120 124 120 157 106 L159 122 C124 138 76 138 41 122 Z"/>
+      <path class="sc o" d="M64 127 L55 163 L71 166 L77 129 Z"/>
+      <path class="sc2" d="M71 128.5 L65 165 L71 166 L77 129 Z"/>
+      <path class="o nf" d="M64 127 L55 163 L71 166 L77 129 Z"/>
+      <path class="lb" d="M58.5 146 L73.5 149 M57 154 L72 157"/>
+      <path class="sf" d="M57.5 167 L56.5 173 M63 168 L62 174 M68.5 169 L67.5 175"/>
+      <path class="sc o" d="M58 120 C64 113 76 114 80 121 C83 128 76 135 68 134 C60 133 55 126 58 120 Z"/>
+      <path class="sc2" d="M60 129 C64 133 72 135 78 131 C76 134 72 135 68 134 C64 133.5 61.5 131.5 60 129 Z"/>
+    </g>
+  </symbol>
+
+  <symbol id="m-pingo-think" viewBox="0 0 200 200" overflow="visible">
+    <g class="m-c m-pingo">
+      <g class="rim">
+      <path d="M100 24 C139 24 161 60 161 108 C161 157 140 185 100 185 C60 185 39 157 39 108 C39 60 61 24 100 24 Z"/>
+      <path d="M150 108 C168 124 172 146 164 160 C156 152 150 136 146 122 Z"/>
+      <ellipse cx="80" cy="185" rx="16" ry="7"/>
+      <ellipse cx="120" cy="185" rx="16" ry="7"/>
+      <path d="M98 26 C93 14 103 8 109 17" style="fill:none"/>
+      <path d="M46 112 C60 124 78 120 92 110 C97 106 95 99 88 101 C76 107 62 108 50 102 Z"/>
+      </g>
+      <path class="pp o" d="M150 108 C168 124 172 146 164 160 C156 152 150 136 146 122 Z"/>
+      <ellipse class="po" cx="80" cy="185" rx="16" ry="7"/>
+      <path class="po2" d="M65 186.5 A15 5.5 0 0 0 95 186.5 Z"/>
+      <ellipse class="o nf" cx="80" cy="185" rx="16" ry="7"/>
+      <ellipse class="po" cx="120" cy="185" rx="16" ry="7"/>
+      <path class="po2" d="M105 186.5 A15 5.5 0 0 0 135 186.5 Z"/>
+      <ellipse class="o nf" cx="120" cy="185" rx="16" ry="7"/>
+      <path class="pk o" d="M100 24 C139 24 161 60 161 108 C161 157 140 185 100 185 C60 185 39 157 39 108 C39 60 61 24 100 24 Z"/>
+      <path class="pp" d="M70 36 C52 52 45 78 45 108 C45 134 50 152 60 166 C55 146 54 126 55 106 C56 80 61 56 70 36 Z"/>
+      <path class="pw" d="M100 58 C106 44 134 40 140 62 C146 84 132 100 112 104 C106 105 102 108 100 112 C98 108 94 105 88 104 C68 100 54 84 60 62 C66 40 94 44 100 58 Z"/>
+      <ellipse class="pw" cx="100" cy="146" rx="42" ry="34"/>
+      <path class="ps" d="M62 160 C70 174 84 180 100 180 C116 180 130 174 138 160 C126 170 114 173 100 173 C86 173 74 170 62 160 Z"/>
+      <path class="ln" d="M98 26 C93 14 103 8 109 17"/>
+      <g class="m-eyes">
+      <ellipse class="pe" cx="89" cy="71" rx="8.5" ry="11"/>
+      <ellipse class="pe" cx="121" cy="71" rx="8.5" ry="11"/>
+      <circle class="pw" cx="92.1" cy="66.6" r="3.4"/>
+      <circle class="pw" cx="124.1" cy="66.6" r="3.4"/>
+      <circle class="pw" cx="85.8" cy="76.0" r="1.4"/>
+      <circle class="pw" cx="117.8" cy="76.0" r="1.4"/>
+      </g>
+      <path class="lt" d="M71 57 Q80 54 90 57"/>
+      <path class="lt" d="M110 53 Q121 46 132 52"/>
+      <ellipse class="pc" cx="71" cy="92" rx="6.5" ry="4"/>
+      <ellipse class="pc" cx="132" cy="92" rx="6.5" ry="4"/>
+      <path class="po" d="M89 90 C95 85 109 85 115 90 C112 98 107 103 102 103 C97 103 92 98 89 90 Z"/>
+      <path class="po2" d="M91.5 95 C98 98.5 106 98.5 112.5 95 C110 100 106 103 102 103 C98 103 94 100 91.5 95 Z"/>
+      <path class="o nf" d="M89 90 C95 85 109 85 115 90 C112 98 107 103 102 103 C97 103 92 98 89 90 Z" style="stroke-width:3.5"/>
+      <path class="sc" d="M43 106 C76 120 124 120 157 106 L159 122 C124 138 76 138 41 122 Z"/>
+      <path class="sc2" d="M42 115 C76 131 124 131 158 115 L159 122 C124 138 76 138 41 122 Z"/>
+      <path class="o nf" d="M43 106 C76 120 124 120 157 106 L159 122 C124 138 76 138 41 122 Z"/>
+      <g transform="matrix(-1 0 0 1 200 0)">
+      <path class="sc o" d="M64 127 L55 163 L71 166 L77 129 Z"/>
+      <path class="sc2" d="M71 128.5 L65 165 L71 166 L77 129 Z"/>
+      <path class="o nf" d="M64 127 L55 163 L71 166 L77 129 Z"/>
+      <path class="lb" d="M58.5 146 L73.5 149 M57 154 L72 157"/>
+      <path class="sf" d="M57.5 167 L56.5 173 M63 168 L62 174 M68.5 169 L67.5 175"/>
+      <path class="sc o" d="M58 120 C64 113 76 114 80 121 C83 128 76 135 68 134 C60 133 55 126 58 120 Z"/>
+      <path class="sc2" d="M60 129 C64 133 72 135 78 131 C76 134 72 135 68 134 C64 133.5 61.5 131.5 60 129 Z"/>
+      </g>
+      <path class="pp o" d="M46 112 C60 124 78 120 92 110 C97 106 95 99 88 101 C76 107 62 108 50 102 Z"/>
+      <circle class="pw o" cx="150" cy="38" r="5" style="stroke-width:3.5"/>
+      <circle class="pw o" cx="164" cy="22" r="7.5" style="stroke-width:3.5"/>
+      <circle class="pw o" cx="184" cy="6" r="10" style="stroke-width:3.5"/>
+    </g>
+  </symbol>
+
+  <symbol id="m-pingo-warn" viewBox="0 0 200 200" overflow="visible">
+    <g class="m-c m-pingo">
+      <g class="rim">
+      <path d="M100 24 C139 24 161 60 161 108 C161 157 140 185 100 185 C60 185 39 157 39 108 C39 60 61 24 100 24 Z"/>
+      <path d="M150 108 C168 124 172 146 164 160 C156 152 150 136 146 122 Z"/>
+      <ellipse cx="80" cy="185" rx="16" ry="7"/>
+      <ellipse cx="120" cy="185" rx="16" ry="7"/>
+      <path d="M98 26 C93 14 103 8 109 17" style="fill:none"/>
+      <path d="M36 128 L24 50" style="fill:none;stroke-width:19"/>
+      <path d="M50 132 C44 120 38 112 32 110 C24 110 24 120 32 128 C36 134 42 140 48 144 Z"/>
+      <g transform="rotate(-6 28 34)">
+      <rect x="-14" y="8" width="88" height="48" rx="8"/>
+      </g>
+      </g>
+      <path class="pp o" d="M150 108 C168 124 172 146 164 160 C156 152 150 136 146 122 Z"/>
+      <path class="ln" d="M36 128 L24 50" style="stroke-width:6"/>
+      <ellipse class="po" cx="80" cy="185" rx="16" ry="7"/>
+      <path class="po2" d="M65 186.5 A15 5.5 0 0 0 95 186.5 Z"/>
+      <ellipse class="o nf" cx="80" cy="185" rx="16" ry="7"/>
+      <ellipse class="po" cx="120" cy="185" rx="16" ry="7"/>
+      <path class="po2" d="M105 186.5 A15 5.5 0 0 0 135 186.5 Z"/>
+      <ellipse class="o nf" cx="120" cy="185" rx="16" ry="7"/>
+      <path class="pk o" d="M100 24 C139 24 161 60 161 108 C161 157 140 185 100 185 C60 185 39 157 39 108 C39 60 61 24 100 24 Z"/>
+      <path class="pp" d="M70 36 C52 52 45 78 45 108 C45 134 50 152 60 166 C55 146 54 126 55 106 C56 80 61 56 70 36 Z"/>
+      <path class="pw" d="M100 58 C106 44 134 40 140 62 C146 84 132 100 112 104 C106 105 102 108 100 112 C98 108 94 105 88 104 C68 100 54 84 60 62 C66 40 94 44 100 58 Z"/>
+      <ellipse class="pw" cx="100" cy="146" rx="42" ry="34"/>
+      <path class="ps" d="M62 160 C70 174 84 180 100 180 C116 180 130 174 138 160 C126 170 114 173 100 173 C86 173 74 170 62 160 Z"/>
+      <path class="ln" d="M98 26 C93 14 103 8 109 17"/>
+      <g class="m-eyes">
+      <ellipse class="pe" cx="85" cy="77" rx="8" ry="9.5"/>
+      <ellipse class="pe" cx="117" cy="77" rx="8" ry="9.5"/>
+      <circle class="pw" cx="87.9" cy="73.2" r="3.2"/>
+      <circle class="pw" cx="119.9" cy="73.2" r="3.2"/>
+      <circle class="pw" cx="82.0" cy="81.3" r="1.4"/>
+      <circle class="pw" cx="114.0" cy="81.3" r="1.4"/>
+      </g>
+      <path class="lt" d="M70 63 L90 57"/>
+      <path class="lt" d="M132 63 L112 57"/>
+      <path class="po" d="M89 90 C95 85 109 85 115 90 C112 98 107 103 102 103 C97 103 92 98 89 90 Z"/>
+      <path class="po2" d="M91.5 95 C98 98.5 106 98.5 112.5 95 C110 100 106 103 102 103 C98 103 94 100 91.5 95 Z"/>
+      <path class="o nf" d="M89 90 C95 85 109 85 115 90 C112 98 107 103 102 103 C97 103 92 98 89 90 Z" style="stroke-width:3.5"/>
+      <ellipse class="pe" cx="102" cy="110" rx="3.5" ry="4.5"/>
+      <path class="sc" d="M43 106 C76 120 124 120 157 106 L159 122 C124 138 76 138 41 122 Z"/>
+      <path class="sc2" d="M42 115 C76 131 124 131 158 115 L159 122 C124 138 76 138 41 122 Z"/>
+      <path class="o nf" d="M43 106 C76 120 124 120 157 106 L159 122 C124 138 76 138 41 122 Z"/>
+      <path class="sc o" d="M64 127 L55 163 L71 166 L77 129 Z"/>
+      <path class="sc2" d="M71 128.5 L65 165 L71 166 L77 129 Z"/>
+      <path class="o nf" d="M64 127 L55 163 L71 166 L77 129 Z"/>
+      <path class="lb" d="M58.5 146 L73.5 149 M57 154 L72 157"/>
+      <path class="sf" d="M57.5 167 L56.5 173 M63 168 L62 174 M68.5 169 L67.5 175"/>
+      <path class="sc o" d="M58 120 C64 113 76 114 80 121 C83 128 76 135 68 134 C60 133 55 126 58 120 Z"/>
+      <path class="sc2" d="M60 129 C64 133 72 135 78 131 C76 134 72 135 68 134 C64 133.5 61.5 131.5 60 129 Z"/>
+      <path class="pp o" d="M50 132 C44 120 38 112 32 110 C24 110 24 120 32 128 C36 134 42 140 48 144 Z"/>
+      <g transform="rotate(-6 28 34)">
+      <rect class="sc o" x="-14" y="8" width="88" height="48" rx="8"/>
+      <rect class="sc2" x="-11.5" y="46" width="83" height="7.5" rx="3"/>
+      <rect class="o nf" x="-14" y="8" width="88" height="48" rx="8"/>
+      <text class="tx" x="30" y="38" textLength="68" lengthAdjust="spacingAndGlyphs">¡Ojo!</text>
+      </g>
+    </g>
+  </symbol>
+
+  <symbol id="m-pingo-cheer" viewBox="0 0 200 200" overflow="visible">
+    <g class="m-c m-pingo">
+      <g class="rim">
+      <path d="M100 24 C139 24 161 60 161 108 C161 157 140 185 100 185 C60 185 39 157 39 108 C39 60 61 24 100 24 Z"/>
+      <path d="M54 104 C36 90 22 68 18 46 C30 40 46 56 64 84 Z"/>
+      <path d="M146 104 C164 90 178 68 182 46 C170 40 154 56 136 84 Z"/>
+      <ellipse cx="78" cy="185" rx="16" ry="7"/>
+      <ellipse cx="122" cy="185" rx="16" ry="7"/>
+      <path d="M98 26 C93 14 103 8 109 17" style="fill:none"/>
+      </g>
+      <path class="pp o" d="M54 104 C36 90 22 68 18 46 C30 40 46 56 64 84 Z"/>
+      <path class="pp o" d="M146 104 C164 90 178 68 182 46 C170 40 154 56 136 84 Z"/>
+      <ellipse class="po" cx="78" cy="185" rx="16" ry="7"/>
+      <path class="po2" d="M63 186.5 A15 5.5 0 0 0 93 186.5 Z"/>
+      <ellipse class="o nf" cx="78" cy="185" rx="16" ry="7"/>
+      <ellipse class="po" cx="122" cy="185" rx="16" ry="7"/>
+      <path class="po2" d="M107 186.5 A15 5.5 0 0 0 137 186.5 Z"/>
+      <ellipse class="o nf" cx="122" cy="185" rx="16" ry="7"/>
+      <path class="pk o" d="M100 24 C139 24 161 60 161 108 C161 157 140 185 100 185 C60 185 39 157 39 108 C39 60 61 24 100 24 Z"/>
+      <path class="pp" d="M70 36 C52 52 45 78 45 108 C45 134 50 152 60 166 C55 146 54 126 55 106 C56 80 61 56 70 36 Z"/>
+      <path class="pw" d="M100 58 C106 44 134 40 140 62 C146 84 132 100 112 104 C106 105 102 108 100 112 C98 108 94 105 88 104 C68 100 54 84 60 62 C66 40 94 44 100 58 Z"/>
+      <ellipse class="pw" cx="100" cy="146" rx="42" ry="34"/>
+      <path class="ps" d="M62 160 C70 174 84 180 100 180 C116 180 130 174 138 160 C126 170 114 173 100 173 C86 173 74 170 62 160 Z"/>
+      <path class="ln" d="M98 26 C93 14 103 8 109 17"/>
+      <path class="ln" d="M76 80 Q85 67 94 80"/>
+      <path class="ln" d="M106 80 Q115 67 124 80"/>
+      <ellipse class="pc" cx="72" cy="92" rx="8" ry="5"/>
+      <ellipse class="pc" cx="128" cy="92" rx="8" ry="5"/>
+      <path class="po2 o" d="M92 96 L108 96 C106 105 103 108 100 108 C97 108 94 105 92 96 Z" style="stroke-width:3.5"/>
+      <path class="pc" d="M95.5 103 C97 101 103 101 104.5 103 C103.5 106 102 107.5 100 107.5 C98 107.5 96.5 106 95.5 103 Z"/>
+      <path class="po o" d="M89 89 C95 84 105 84 111 89 C108 93 104 95.5 100 95.5 C96 95.5 92 93 89 89 Z" style="stroke-width:3.5"/>
+      <path class="sc" d="M43 106 C76 120 124 120 157 106 L159 122 C124 138 76 138 41 122 Z"/>
+      <path class="sc2" d="M42 115 C76 131 124 131 158 115 L159 122 C124 138 76 138 41 122 Z"/>
+      <path class="o nf" d="M43 106 C76 120 124 120 157 106 L159 122 C124 138 76 138 41 122 Z"/>
+      <path class="sc o" d="M64 127 L55 163 L71 166 L77 129 Z"/>
+      <path class="sc2" d="M71 128.5 L65 165 L71 166 L77 129 Z"/>
+      <path class="o nf" d="M64 127 L55 163 L71 166 L77 129 Z"/>
+      <path class="lb" d="M58.5 146 L73.5 149 M57 154 L72 157"/>
+      <path class="sf" d="M57.5 167 L56.5 173 M63 168 L62 174 M68.5 169 L67.5 175"/>
+      <path class="sc o" d="M58 120 C64 113 76 114 80 121 C83 128 76 135 68 134 C60 133 55 126 58 120 Z"/>
+      <path class="sc2" d="M60 129 C64 133 72 135 78 131 C76 134 72 135 68 134 C64 133.5 61.5 131.5 60 129 Z"/>
+      <rect class="ac o" x="10" y="16" width="12" height="7" rx="2" transform="rotate(-25 16 19)" style="stroke-width:3"/>
+      <rect class="ac2 o" x="178" y="20" width="12" height="7" rx="2" transform="rotate(30 184 23)" style="stroke-width:3"/>
+      <path class="la" d="M60 18 L66 30"/>
+      <path class="la" d="M140 30 L146 18"/>
+      <circle class="ac2 o" cx="24" cy="98" r="4" style="stroke-width:3"/>
+      <circle class="ac o" cx="176" cy="98" r="4" style="stroke-width:3"/>
+    </g>
+  </symbol>
+
+  <symbol id="m-pingo-ask" viewBox="0 0 200 200" overflow="visible">
+    <g class="m-c m-pingo">
+      <text class="q" x="168" y="58" transform="rotate(12 168 40)">?</text>
+      <g transform="rotate(-7 100 186)">
+      <g class="rim">
+      <path d="M100 24 C139 24 161 60 161 108 C161 157 140 185 100 185 C60 185 39 157 39 108 C39 60 61 24 100 24 Z"/>
+      <path d="M150 108 C168 124 172 146 164 160 C156 152 150 136 146 122 Z"/>
+      <path d="M50 104 C38 90 34 70 40 52 C48 56 54 76 60 92 Z"/>
+      <ellipse cx="80" cy="185" rx="16" ry="7"/>
+      <ellipse cx="120" cy="185" rx="16" ry="7"/>
+      <path d="M98 26 C93 14 103 8 109 17" style="fill:none"/>
+      </g>
+      <path class="pp o" d="M150 108 C168 124 172 146 164 160 C156 152 150 136 146 122 Z"/>
+      <path class="pp o" d="M50 104 C38 90 34 70 40 52 C48 56 54 76 60 92 Z"/>
+      <ellipse class="po" cx="80" cy="185" rx="16" ry="7"/>
+      <path class="po2" d="M65 186.5 A15 5.5 0 0 0 95 186.5 Z"/>
+      <ellipse class="o nf" cx="80" cy="185" rx="16" ry="7"/>
+      <ellipse class="po" cx="120" cy="185" rx="16" ry="7"/>
+      <path class="po2" d="M105 186.5 A15 5.5 0 0 0 135 186.5 Z"/>
+      <ellipse class="o nf" cx="120" cy="185" rx="16" ry="7"/>
+      <path class="pk o" d="M100 24 C139 24 161 60 161 108 C161 157 140 185 100 185 C60 185 39 157 39 108 C39 60 61 24 100 24 Z"/>
+      <path class="pp" d="M70 36 C52 52 45 78 45 108 C45 134 50 152 60 166 C55 146 54 126 55 106 C56 80 61 56 70 36 Z"/>
+      <path class="pw" d="M100 58 C106 44 134 40 140 62 C146 84 132 100 112 104 C106 105 102 108 100 112 C98 108 94 105 88 104 C68 100 54 84 60 62 C66 40 94 44 100 58 Z"/>
+      <ellipse class="pw" cx="100" cy="146" rx="42" ry="34"/>
+      <path class="ps" d="M62 160 C70 174 84 180 100 180 C116 180 130 174 138 160 C126 170 114 173 100 173 C86 173 74 170 62 160 Z"/>
+      <path class="ln" d="M98 26 C93 14 103 8 109 17"/>
+      <g class="m-eyes">
+      <ellipse class="pe" cx="90" cy="72" rx="9" ry="11.5"/>
+      <ellipse class="pe" cx="122" cy="72" rx="9" ry="11.5"/>
+      <circle class="pw" cx="93.2" cy="67.4" r="3.6"/>
+      <circle class="pw" cx="125.2" cy="67.4" r="3.6"/>
+      <circle class="pw" cx="86.6" cy="77.2" r="1.5"/>
+      <circle class="pw" cx="118.6" cy="77.2" r="1.5"/>
+      </g>
+      <path class="lt" d="M110 51 Q120 45 131 50"/>
+      <ellipse class="pc" cx="72" cy="92" rx="7" ry="4.5"/>
+      <ellipse class="pc" cx="134" cy="92" rx="7" ry="4.5"/>
+      <path class="po" d="M89 90 C95 85 109 85 115 90 C112 98 107 103 102 103 C97 103 92 98 89 90 Z"/>
+      <path class="po2" d="M91.5 95 C98 98.5 106 98.5 112.5 95 C110 100 106 103 102 103 C98 103 94 100 91.5 95 Z"/>
+      <path class="o nf" d="M89 90 C95 85 109 85 115 90 C112 98 107 103 102 103 C97 103 92 98 89 90 Z" style="stroke-width:3.5"/>
+      <path class="sc" d="M43 106 C76 120 124 120 157 106 L159 122 C124 138 76 138 41 122 Z"/>
+      <path class="sc2" d="M42 115 C76 131 124 131 158 115 L159 122 C124 138 76 138 41 122 Z"/>
+      <path class="o nf" d="M43 106 C76 120 124 120 157 106 L159 122 C124 138 76 138 41 122 Z"/>
+      <g transform="matrix(-1 0 0 1 200 0)">
+      <path class="sc o" d="M64 127 L55 163 L71 166 L77 129 Z"/>
+      <path class="sc2" d="M71 128.5 L65 165 L71 166 L77 129 Z"/>
+      <path class="o nf" d="M64 127 L55 163 L71 166 L77 129 Z"/>
+      <path class="lb" d="M58.5 146 L73.5 149 M57 154 L72 157"/>
+      <path class="sf" d="M57.5 167 L56.5 173 M63 168 L62 174 M68.5 169 L67.5 175"/>
+      <path class="sc o" d="M58 120 C64 113 76 114 80 121 C83 128 76 135 68 134 C60 133 55 126 58 120 Z"/>
+      <path class="sc2" d="M60 129 C64 133 72 135 78 131 C76 134 72 135 68 134 C64 133.5 61.5 131.5 60 129 Z"/>
+      </g>
+      </g>
+    </g>
+  </symbol>
+
+  <!-- ===== Salchi: dachshund, his length is the talk progress ===== -->
+  <symbol id="m-salchi-stretch" viewBox="0 0 300 200" overflow="visible">
+    <g class="m-c m-salchi"><g transform="translate(-8 0)">
+      <path class="bd o" d="M46 112 C26 102 16 78 20 56 C28 58 34 82 54 102 Z"/>
+      <rect class="sh o" x="68" y="134" width="21" height="52" rx="10"/><rect class="bd o" x="38" y="134" width="21" height="52" rx="10"/>
+      <g class="m-front"><rect class="sh o" x="206" y="134" width="21" height="52" rx="10"/><rect class="bd o" x="176" y="134" width="21" height="52" rx="10"/></g>
+      <rect class="bd o" x="26" y="92" width="84" height="62" rx="31"/>
+      <g class="m-front"><rect class="bd o" x="150" y="92" width="86" height="62" rx="31"/></g>
+      <g class="m-mid"><rect class="bd" x="70" y="92" width="120" height="62"/><path class="ln" d="M70 92 H190 M70 154 H190"/></g>
+      <g class="m-front">
+        <g transform="translate(214 100) scale(1.14) translate(-214 -100)">
+          <path class="bd o" d="M206 74 C206 50 224 36 246 38 C264 40 274 52 278 64 L292 74 C299 80 297 94 286 96 L264 100 C252 114 222 114 212 100 C207 92 206 84 206 74 Z"/>
+          <path class="ck" d="M272 101 C271 113 283 115 284 101 Z"/><path class="lt" d="M262 98 Q273 105 286 97"/>
+          <ellipse class="ink" cx="291" cy="80" rx="7.5" ry="6.5"/><circle class="be" cx="293" cy="78" r="2"/>
+          <g class="m-eyes"><ellipse class="ink" cx="250" cy="66" rx="8" ry="10"/><circle class="be" cx="253" cy="62" r="3.2"/></g>
+          <path class="lt" d="M242 50 Q251 45 260 50"/>
+          <path class="sh o" d="M226 50 C210 52 202 72 205 94 C207 110 220 118 229 108 C236 98 236 74 236 58 Z"/>
+        </g>
+        <path class="ac o" d="M196 96 C208 104 222 106 234 102 L238 118 C224 124 206 122 192 112 Z"/>
+        <circle class="ac2 o" cx="212" cy="127" r="7" style="stroke-width:3.5"/>
+      </g>
+    </g></g>
+  </symbol>
+
+  <symbol id="m-salchi-sit" viewBox="0 0 200 200" overflow="visible">
+    <g class="m-c m-salchi">
+      <path class="bd o" d="M146 172 C166 168 178 150 180 128 C172 130 166 150 146 160 Z"/>
+      <path class="bd o" d="M100 96 C132 96 148 130 150 164 C152 184 136 190 100 190 C64 190 48 184 50 164 C52 130 68 96 100 96 Z"/>
+      <ellipse class="be" cx="100" cy="146" rx="22" ry="28"/>
+      <rect class="bd o" x="74" y="146" width="20" height="44" rx="10"/><rect class="bd o" x="106" y="146" width="20" height="44" rx="10"/>
+      <path class="lt" d="M84 184 V190 M116 184 V190"/>
+      <path class="ac o" d="M68 100 C88 112 112 112 132 100 L134 114 C112 126 88 126 66 114 Z"/>
+      <circle class="ac2 o" cx="100" cy="126" r="8" style="stroke-width:3.5"/>
+      <path class="bd o" d="M100 20 C126 20 142 38 142 62 C142 88 124 104 100 104 C76 104 58 88 58 62 C58 38 74 20 100 20 Z"/>
+      <path class="sh o" d="M66 38 C44 40 34 80 40 112 C43 124 58 126 62 114 C66 96 70 72 76 50 Z"/>
+      <path class="sh o" d="M134 38 C156 40 166 80 160 112 C157 124 142 126 138 114 C134 96 130 72 124 50 Z"/>
+      <ellipse class="be o" cx="100" cy="84" rx="22" ry="17"/>
+      <ellipse class="ink" cx="100" cy="74" rx="9" ry="7"/><circle class="be" cx="103" cy="72" r="2.2"/>
+      <path class="lt" d="M92 88 Q100 95 108 88"/>
+      <g class="m-eyes"><ellipse class="ink" cx="82" cy="54" rx="8" ry="10"/><ellipse class="ink" cx="118" cy="54" rx="8" ry="10"/>
+        <circle class="be" cx="85" cy="50" r="3.2"/><circle class="be" cx="121" cy="50" r="3.2"/></g>
+      <path class="lt" d="M74 38 Q82 34 90 38"/><path class="lt" d="M110 38 Q118 34 126 38"/>
+    </g>
+  </symbol>
+
+  <symbol id="m-salchi-sniff" viewBox="0 0 300 200" overflow="visible">
+    <g class="m-c m-salchi"><g transform="translate(-16 0)">
+      <path class="bd o" d="M44 108 C28 94 24 68 32 46 C40 50 40 76 54 100 Z"/>
+      <rect class="sh o" x="68" y="130" width="21" height="56" rx="10"/><rect class="bd o" x="38" y="130" width="21" height="56" rx="10"/>
+      <g class="m-front"><rect class="sh o" x="206" y="134" width="21" height="52" rx="10"/><rect class="bd o" x="176" y="134" width="21" height="52" rx="10"/></g>
+      <rect class="bd o" x="26" y="92" width="84" height="62" rx="31"/>
+      <g class="m-front"><rect class="bd o" x="150" y="92" width="86" height="62" rx="31"/></g>
+      <g class="m-mid"><rect class="bd" x="70" y="92" width="120" height="62"/><path class="ln" d="M70 92 H190 M70 154 H190"/></g>
+      <g class="m-front">
+        <g transform="rotate(48 214 108) translate(214 100) scale(1.14) translate(-214 -100)">
+          <path class="bd o" d="M206 74 C206 50 224 36 246 38 C264 40 274 52 278 64 L292 74 C299 80 297 94 286 96 L264 100 C252 114 222 114 212 100 C207 92 206 84 206 74 Z"/>
+          <ellipse class="ink" cx="291" cy="80" rx="7.5" ry="6.5"/>
+          <g class="m-eyes"><ellipse class="ink" cx="252" cy="70" rx="7" ry="8.5"/><circle class="be" cx="255" cy="67" r="2.8"/></g>
+          <path class="lt" d="M240 58 L262 55"/>
+          <path class="sh o" d="M226 50 C210 52 202 72 205 94 C207 110 220 118 229 108 C236 98 236 74 236 58 Z"/>
+        </g>
+        <path class="ac o" d="M204 88 C214 98 220 112 220 128 L234 126 C234 108 228 92 218 82 Z"/>
+      </g>
+      <g class="m-front">
+        <path class="lt" d="M266 142 Q274 138 272 130 M278 140 Q288 136 286 126"/>
+        <path class="lt" d="M294 178 L286 172 M298 186 L292 192 M314 176 L322 170 M316 186 L322 192"/>
+        <ellipse class="ac2 o" cx="305" cy="181" rx="13" ry="10" style="stroke-width:3.5"/>
+        <path class="lt" d="M305 171 V191"/><circle class="ink" cx="305" cy="169" r="5"/>
+      </g>
+    </g></g>
+  </symbol>
+
+  <!-- ===== Capi: capybara with a fruit on its head, the calm one ===== -->
+  <symbol id="m-capi-calm" viewBox="0 0 200 200" overflow="visible">
+    <g class="m-c m-capi">
+      <rect class="sh o" x="60" y="156" width="20" height="32" rx="9"/><rect class="sh o" x="142" y="156" width="20" height="32" rx="9"/>
+      <rect class="bd o" x="36" y="156" width="20" height="32" rx="9"/><rect class="bd o" x="118" y="156" width="20" height="32" rx="9"/>
+      <path class="bd o" d="M24 128 C24 100 46 86 80 86 L118 86 C146 86 164 102 164 128 L164 152 C164 168 152 176 136 176 L48 176 C32 176 24 168 24 152 Z"/>
+      <path class="lt" d="M44 104 Q52 98 60 102 M40 122 Q48 116 56 120" style="stroke:var(--msh)"/>
+      <g transform="rotate(0)">
+        <ellipse class="sh o" cx="116" cy="38" rx="9" ry="11"/>
+        <path class="bd o" d="M102 58 C102 40 116 30 136 30 L166 32 C184 34 194 48 194 64 L194 86 C194 102 184 112 168 112 L130 112 C112 112 102 100 102 84 Z"/>
+        <path class="sh" d="M178 34 C188 38 194 48 194 58 L194 70 C186 72 176 66 173 54 C171 46 173 39 178 34 Z"/>
+        <ellipse class="ink" cx="186" cy="52" rx="3.5" ry="4.5"/>
+        <ellipse class="ck" cx="158" cy="86" rx="8" ry="5"/>
+        <path class="ink" d="M132 62 A9 7 0 0 0 150 62 Z"/><path class="ln" d="M129 62 H153"/>
+        <path class="lt" d="M178 98 Q184 102 190 97"/>
+        <path class="ln" d="M140 6 V12"/>
+        <circle class="ac o" cx="140" cy="22" r="13"/>
+        <path class="ac2 o" d="M141 8 C146 0 157 0 158 6 C152 11 146 11 141 8 Z" style="stroke-width:3.5"/>
+      </g>
+    </g>
+  </symbol>
+
+  <symbol id="m-capi-ask" viewBox="0 0 200 200" overflow="visible">
+    <g class="m-c m-capi">
+      <text class="q" x="62" y="70" transform="rotate(-12 62 50)">?</text>
+      <rect class="sh o" x="60" y="156" width="20" height="32" rx="9"/><rect class="sh o" x="142" y="156" width="20" height="32" rx="9"/>
+      <rect class="bd o" x="36" y="156" width="20" height="32" rx="9"/><rect class="bd o" x="118" y="156" width="20" height="32" rx="9"/>
+      <path class="bd o" d="M24 128 C24 100 46 86 80 86 L118 86 C146 86 164 102 164 128 L164 152 C164 168 152 176 136 176 L48 176 C32 176 24 168 24 152 Z"/>
+      <path class="lt" d="M44 104 Q52 98 60 102 M40 122 Q48 116 56 120" style="stroke:var(--msh)"/>
+      <g transform="rotate(-10 130 104)">
+        <ellipse class="sh o" cx="116" cy="38" rx="9" ry="11"/>
+        <path class="bd o" d="M102 58 C102 40 116 30 136 30 L166 32 C184 34 194 48 194 64 L194 86 C194 102 184 112 168 112 L130 112 C112 112 102 100 102 84 Z"/>
+        <path class="sh" d="M178 34 C188 38 194 48 194 58 L194 70 C186 72 176 66 173 54 C171 46 173 39 178 34 Z"/>
+        <ellipse class="ink" cx="186" cy="52" rx="3.5" ry="4.5"/>
+        <ellipse class="ck" cx="158" cy="86" rx="8" ry="5"/>
+        <g class="m-eyes"><ellipse class="ink" cx="143" cy="60" rx="8" ry="10"/><circle class="be" cx="146" cy="55.5" r="3.2"/></g>
+        <path class="lt" d="M132 42 Q142 35 152 41"/><ellipse class="ink" cx="184" cy="98" rx="3.5" ry="3"/>
+        <path class="ln" d="M140 6 V12"/>
+        <circle class="ac o" cx="140" cy="22" r="13"/>
+        <path class="ac2 o" d="M141 8 C146 0 157 0 158 6 C152 11 146 11 141 8 Z" style="stroke-width:3.5"/>
+      </g>
+    </g>
+  </symbol>
+
+  <symbol id="m-capi-recap" viewBox="0 0 200 200" overflow="visible">
+    <g class="m-c m-capi">
+      <rect class="sh o" x="60" y="156" width="20" height="32" rx="9"/><rect class="sh o" x="142" y="156" width="20" height="32" rx="9"/>
+      <rect class="bd o" x="36" y="156" width="20" height="32" rx="9"/><rect class="bd o" x="118" y="156" width="20" height="32" rx="9"/>
+      <path class="bd o" d="M24 128 C24 100 46 86 80 86 L118 86 C146 86 164 102 164 128 L164 152 C164 168 152 176 136 176 L48 176 C32 176 24 168 24 152 Z"/>
+      <path class="lt" d="M44 104 Q52 98 60 102 M40 122 Q48 116 56 120" style="stroke:var(--msh)"/>
+      <g transform="rotate(0)">
+        <ellipse class="sh o" cx="116" cy="38" rx="9" ry="11"/>
+        <path class="bd o" d="M102 58 C102 40 116 30 136 30 L166 32 C184 34 194 48 194 64 L194 86 C194 102 184 112 168 112 L130 112 C112 112 102 100 102 84 Z"/>
+        <path class="sh" d="M178 34 C188 38 194 48 194 58 L194 70 C186 72 176 66 173 54 C171 46 173 39 178 34 Z"/>
+        <ellipse class="ink" cx="186" cy="52" rx="3.5" ry="4.5"/>
+        <ellipse class="ck" cx="158" cy="86" rx="8" ry="5"/>
+        <g class="m-eyes"><ellipse class="ink" cx="141" cy="61" rx="8" ry="10"/><circle class="be" cx="144" cy="56.5" r="3.2"/></g>
+        <path class="lt" d="M132 44 Q141 39 150 43"/>
+        <path class="ln" d="M140 6 V12"/>
+        <circle class="ac o" cx="140" cy="22" r="13"/>
+        <path class="ac2 o" d="M141 8 C146 0 157 0 158 6 C152 11 146 11 141 8 Z" style="stroke-width:3.5"/>
+      </g>
+      <g transform="rotate(8 172 104)">
+        <rect class="be o" x="140" y="100" width="62" height="78" rx="6"/>
+        <path class="la" d="M150 122 L155 127 L164 117 M150 144 L155 149 L164 139"/>
+        <path class="lt" d="M170 123 H192 M170 145 H188 M150 164 H176"/>
+      </g>
+      <path class="bd o" d="M168 108 C176 108 184 106 190 102 L192 112 C184 116 176 116 168 116 Z" style="stroke-width:4"/>
+    </g>
+  </symbol>
+
+  <!-- ===== Lechu: owl with round glasses, definitions and facts ===== -->
+  <symbol id="m-lechu-define" viewBox="0 0 200 200" overflow="visible">
+    <g class="m-c m-lechu">
+      <ellipse class="ac2 o" cx="82" cy="188" rx="13" ry="6"/><ellipse class="ac2 o" cx="118" cy="188" rx="13" ry="6"/>
+      <path class="bd o" d="M52 60 L46 24 L78 42 C92 37 108 37 122 42 L154 24 L148 60 C160 80 164 110 160 138 C156 170 132 188 100 188 C68 188 44 170 40 138 C36 110 40 80 52 60 Z"/>
+      <circle class="be" cx="76" cy="80" r="27"/><circle class="be" cx="124" cy="80" r="27"/>
+      <g class="m-eyes"><circle class="ink" cx="78" cy="82" r="10"/><circle class="ink" cx="122" cy="82" r="10"/>
+        <circle class="be" cx="81.5" cy="78" r="3.6"/><circle class="be" cx="125.5" cy="78" r="3.6"/></g>
+      <circle class="ln" cx="76" cy="80" r="22"/><circle class="ln" cx="124" cy="80" r="22"/>
+      <path class="ln" d="M96 76 Q100 70 104 76 M54 76 L44 72 M146 76 L156 72"/>
+      <path class="lt" d="M58 52 Q70 46 84 52"/><path class="lt" d="M116 48 Q128 40 142 46"/>
+      <path class="ac2 o" d="M92 102 L108 102 L100 116 Z" style="stroke-width:3.5"/>
+      <path class="ac o" d="M100 140 L104 194 L112 186 L118 192 L114 136 Z" style="stroke-width:3.5"/>
+      <path class="be o" d="M52 128 L100 138 L100 182 L52 172 Z"/><path class="be o" d="M148 128 L100 138 L100 182 L148 172 Z"/>
+      <path class="lt" d="M62 142 L90 148 M62 154 L90 160 M110 148 L138 142 M110 160 L130 156"/>
+      <path class="sh o" d="M44 104 C30 120 32 148 50 166 C58 154 58 130 58 114 Z"/><path class="sh o" d="M156 104 C170 120 168 148 150 166 C142 154 142 130 142 114 Z"/>
+    </g>
+  </symbol>
+
+  <symbol id="m-lechu-point" viewBox="0 0 200 200" overflow="visible">
+    <g class="m-c m-lechu">
+      <g class="m-arm" style="--ox:152px;--oy:118px"><path class="sh o" d="M148 104 C168 94 186 86 198 84 C200 92 192 102 176 110 C166 116 158 124 152 132 Z"/></g>
+      <ellipse class="ac2 o" cx="82" cy="188" rx="13" ry="6"/><ellipse class="ac2 o" cx="118" cy="188" rx="13" ry="6"/>
+      <path class="bd o" d="M52 60 L46 24 L78 42 C92 37 108 37 122 42 L154 24 L148 60 C160 80 164 110 160 138 C156 170 132 188 100 188 C68 188 44 170 40 138 C36 110 40 80 52 60 Z"/>
+      <circle class="be" cx="76" cy="80" r="27"/><circle class="be" cx="124" cy="80" r="27"/>
+      <ellipse class="be" cx="100" cy="148" rx="36" ry="32"/>
+      <path class="lt" d="M84 136 q6 6 12 0 M104 136 q6 6 12 0 M94 152 q6 6 12 0 M84 168 q6 6 12 0 M104 168 q6 6 12 0" style="stroke:var(--msh)"/>
+      <g class="m-eyes"><circle class="ink" cx="83" cy="80" r="10"/><circle class="ink" cx="131" cy="80" r="10"/>
+        <circle class="be" cx="86.5" cy="76" r="3.6"/><circle class="be" cx="134.5" cy="76" r="3.6"/></g>
+      <circle class="ln" cx="76" cy="80" r="22"/><circle class="ln" cx="124" cy="80" r="22"/>
+      <path class="ln" d="M96 76 Q100 70 104 76 M54 76 L44 72 M146 76 L156 72"/>
+      <path class="lt" d="M60 50 Q72 46 86 50"/><path class="lt" d="M114 50 Q126 44 140 48"/>
+      <path class="ac2 o" d="M92 102 L108 102 L100 116 Z" style="stroke-width:3.5"/>
+      <path class="sh o" d="M44 104 C30 120 32 148 50 166 C58 154 58 130 58 114 Z"/>
+    </g>
+  </symbol>
+
+  <symbol id="m-lechu-wow" viewBox="0 0 200 200" overflow="visible">
+    <g class="m-c m-lechu">
+      <path class="sh o" d="M46 108 C28 94 18 72 18 54 C30 56 44 74 56 92 Z"/><path class="sh o" d="M154 108 C172 94 182 72 182 54 C170 56 156 74 144 92 Z"/>
+      <ellipse class="ac2 o" cx="82" cy="188" rx="13" ry="6"/><ellipse class="ac2 o" cx="118" cy="188" rx="13" ry="6"/>
+      <path class="bd o" d="M52 60 L42 18 L78 42 C92 37 108 37 122 42 L158 18 L148 60 C160 80 164 110 160 138 C156 170 132 188 100 188 C68 188 44 170 40 138 C36 110 40 80 52 60 Z"/>
+      <circle class="be" cx="76" cy="80" r="27"/><circle class="be" cx="124" cy="80" r="27"/>
+      <ellipse class="be" cx="100" cy="148" rx="36" ry="32"/>
+      <path class="lt" d="M84 136 q6 6 12 0 M104 136 q6 6 12 0 M94 152 q6 6 12 0 M84 168 q6 6 12 0 M104 168 q6 6 12 0" style="stroke:var(--msh)"/>
+      <circle class="ink" cx="76" cy="80" r="6.5"/><circle class="ink" cx="124" cy="80" r="6.5"/>
+      <circle class="ln" cx="76" cy="80" r="22"/><circle class="ln" cx="124" cy="80" r="22"/>
+      <path class="ln" d="M96 76 Q100 70 104 76 M54 76 L44 72 M146 76 L156 72"/>
+      <path class="lt" d="M58 44 Q70 36 84 42"/><path class="lt" d="M116 42 Q130 36 142 44"/>
+      <path class="ac2 o" d="M92 102 L108 102 L100 110 Z" style="stroke-width:3.5"/><path class="ac2 o" d="M94 114 L106 114 L100 124 Z" style="stroke-width:3.5"/>
+      <path class="ac o" d="M22 18 L25 28 L35 31 L25 34 L22 44 L19 34 L9 31 L19 28 Z" style="stroke-width:3"/>
+      <path class="ac o" d="M178 112 L180 120 L188 122 L180 124 L178 132 L176 124 L168 122 L176 120 Z" style="stroke-width:3"/>
+      <path class="la" d="M100 4 V16 M78 10 L82 20 M122 10 L118 20"/>
+    </g>
+  </symbol>
+</svg>
