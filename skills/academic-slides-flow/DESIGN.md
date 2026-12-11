@@ -103,6 +103,55 @@ The catalog also includes ten patterns harvested from the deck “Sumativa 1 DBP
 `rail-timeline`, `scatter-cards`, `sheet-frame`, `stair-steps`, and
 `stat-hero`. They follow the original twelve catalog components.
 
+## Deck identity, layouts and motion (2026-12-10)
+
+Plan: `odd/tasks/deck-identity-motion.md` (repo).
+
+- **Flat themes.** The twelve deck themes have no gradient fills or glows (hard-stop
+  stripes and pattern textures are allowed); typography and color were refined per
+  theme. Color stays meaning: `--a1` `--a2` `--a3` are categories, never decoration.
+- **Distributions.** `deck-base.css` anchors the header (kicker, title, lead) at the
+  same top position on content slides and centers the content in the remaining space,
+  so the title never jumps between slides. Modifiers on `.slide`: `split` (header
+  column 38 % left, one content element right), `split rev`, `center`. `.alt` stays
+  centered. Every component header names the distributions it supports, and the
+  catalog never shows more than two consecutive slides with the same one.
+- **Per-theme identity.** Each theme gives the shared components its own panel,
+  marker, code block, kicker, figure stroke and page-foot language, through
+  tokens and theme selectors; components keep `:where()` styles.
+- **Motion.** Each theme declares `--motion` on `:root`; `anim.js` copies it to
+  `body[data-motion]` and `anim.css` implements the variant (missing or unknown =
+  default motion). Print (`?print`) and `prefers-reduced-motion` show the final state.
+
+  | `--motion` | Theme | Character |
+  |---|---|---|
+  | `sweep` | deportivo | fast skewed slide-in, like a broadcast graphic |
+  | `line` | metro-deck | items rise while the bottom stripe draws |
+  | `type` | terminal | text typed in steps; the title cursor blinks |
+  | `chalk` | pizarra | each line written left to right in strokes |
+  | `fade` | editorial | slow fade with a small rise; the top rule draws first |
+  | `shape` | bauhaus | items from alternating sides; disc and bar build the page |
+  | `ink` | cuaderno | pen-stroke wipe; the highlighter follows the words |
+  | `pop` | pop | elastic overshoot; panels snap into place |
+  | `window` | retro | the window opens from the top; content rolls down inside |
+  | `plot` | plano-lavanda, plano-durazno, plano-menta | crop marks and frame first; parts slide in mechanically |
+
+  The layer also draws SVG strokes, grows bars, rings and progress fills, counts
+  numbers up and staggers the items of every deck component.
+- **Charts.** `chart-bars` (vertical columns, baseline, value labels, one highlighted
+  bar, optional callout) and `chart-line` (1–2 series, dashed reference line, one
+  annotated point) use HTML/inline SVG and tokens only, with their own screen-only
+  animation.
+- **Characters.** An original cast (`references/characters.md`): Pingo (penguin with a
+  scarf, main guide), Salchi (dachshund whose length is the talk progress), Capi
+  (capybara, calm recap and pauses), Lechu (owl, definitions). Flat, few shapes, token
+  colors, used to signal (persona effect; pointing aids learning; realism lowers it).
+  Existing characters such as Snoopy/Peanuts or Tux are not reproduced or imitated;
+  requests for them are served with this cast.
+- The catalog now also includes `cycle-grid`, `nested-rings`, `quiz-choice`,
+  `chart-bars`, `chart-line` and `mascot` (28 components); `build_catalog.py` pastes
+  the icon and mascot sprites after `<body>`.
+
 ## Flow tools (2026-10-13)
 
 - `tools/build_catalog.py` → `catalog/<theme>.html` + `catalog/index.html`, so
@@ -178,7 +227,7 @@ academic-slides-flow/
 ## `check_deck.py` (MVP scope)
 
 - Page/slide count matches the approved outline.
-- `--dom`: page-boundary overflow via headless DOM bounding boxes, not inter-element overlaps, composition, or visual quality.
+- `--dom`: page-boundary overflow via headless DOM bounding boxes on the settled layout (entrance animations and transitions disabled), not inter-element overlaps, composition, or visual quality. Runs Brave, or the first installed Chromium (`chromium`, `google-chrome-stable`, `google-chrome`); `tools/render.sh` uses the same order.
 - Deck density: per-slide item and word counts, including marked `data-dense` exemptions; no density report for guides.
 - Minimum font size per mode.
 - Every `href="#x"` has a matching `id="x"`.

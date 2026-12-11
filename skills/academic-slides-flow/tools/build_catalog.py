@@ -24,7 +24,8 @@ COMPONENTS = [
     "deck-annotated-code", "section-divider", "recap",
     "avatar-cards", "block-opener", "demo-script", "evidence-frame",
     "pipeline-flow", "rail-timeline", "scatter-cards", "sheet-frame",
-    "stair-steps", "stat-hero",
+    "stair-steps", "stat-hero", "cycle-grid", "nested-rings", "quiz-choice",
+    "chart-bars", "chart-line", "mascot",
 ]
 FIRST_THEMES = ["deportivo", "metro-deck"]
 STYLE = re.compile(r"<style>.*?</style>", re.S)
@@ -121,8 +122,10 @@ def main(argv: list[str] | None = None) -> int:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     prefix = os.path.relpath(SKILL, out.resolve()).replace(os.sep, "/") + "/"
-    sprite_text = (SKILL / "components" / "icon-sprite.html").read_text(encoding="utf-8")
-    sprite = re.search(r'<svg [^>]*aria-hidden="true">.*?</svg>', sprite_text, re.S).group(0)
+    sprite = "\n".join(
+        re.search(r'<svg [^>]*aria-hidden="true">.*?</svg>', (SKILL / "components" / f"{name}.html").read_text(encoding="utf-8"), re.S).group(0)
+        for name in ("icon-sprite", "mascot-sprite")
+    )
     themes = deck_themes()
     for theme in themes:
         (out / f"{theme}.html").write_text(build_deck(theme, prefix, sprite), encoding="utf-8")

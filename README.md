@@ -1,7 +1,7 @@
 # academic-slides-automation
 
 Source of truth for the `academic-slides-flow` agent skill: university slide
-decks (`deck` mode) and study guides (`guide` mode) built from nine deck themes
+decks (`deck` mode) and study guides (`guide` mode) built from twelve deck themes
 (`deportivo`, `metro-deck`, and seven experimental ones) and the `metro` guide theme.
 
 ## Documentation portal

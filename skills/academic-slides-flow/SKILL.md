@@ -26,6 +26,14 @@ The user chooses the mode: `deck` (spoken, 1920×1080) or `guide` (read alone, A
 - Load a matching file in `references/profiles/` when one exists. Profile rules win.
 - Artifact language follows the course repo. UNL courses are Spanish.
 
+## Deck Composition
+
+- Distributions (class on `.slide`, `themes/deck-base.css`): default `top` keeps the header (kicker, title, lead) at the same position on every slide and centers the content below; `split` puts the header in a left column (38 %) and ONE content element right (wrap several in a `<div>`); `split rev` mirrors it; `center` is for a question, a number or a formula. `.slide.alt` (cover, section, question) stays centered. Each component's header comment names the distributions it supports; avoid more than two consecutive slides with the same one.
+- Charts: `chart-bars` (3–7 categories, one `.hi` bar, value labels, the scale named in `.unit`; `split` with 3–5 bars) and `chart-line` (1–2 series, a dashed reference line, one annotated point; `top` only). HTML/SVG and tokens, no library; they animate on screen and print as the final chart.
+- Other structures: `cycle-grid` (a four-step loop that repeats), `nested-rings` (concepts that contain each other), `quiz-choice` (the audience answers A–D; `?print` hides the answer, so the key goes in `.notes`).
+- Characters: the original cast of `references/characters.md` (Pingo, Salchi, Capi, Lechu) via `components/mascot.html`, with `components/mascot-sprite.html` pasted once after `<body>`. A character signals (points at the key element, warns, asks, defines, closes): at most one per slide, about 1 slide in 4–5, one size per deck. Never copy or imitate existing characters (Snoopy, Peanuts, Tux…); serve such requests with this cast.
+- Motion: each deck theme declares `--motion` (deportivo `sweep`, metro-deck `line`, terminal `type`, pizarra `chalk`, editorial `fade`, bauhaus `shape`, cuaderno `ink`, pop `pop`, retro `window`, plano-* `plot`); `assets/anim/` reads it. Print and reduced motion always show the final static state.
+
 ## Decision Gates
 
 | Situation | Action |
@@ -87,6 +95,7 @@ Return the mode, theme (and whether it is experimental), destination path, outli
 - `references/flow.md` — intake, assembly, gates.
 - `references/writing.md` — density, tone, `TIP`.
 - `references/fonts.md` — local font files.
+- `references/characters.md` — the original character cast and when to use it.
 - `DESIGN.md` — themes, token contract, components, tools.
 - `catalog/` — every shared deck component in every deck theme (`live-demo` stays deportivo-only) (`tools/build_catalog.py` regenerates it).
 - `tools/` — `check_deck.py`, `outline.py`, `icons.py` (Lucide search + sprite), `speaker_guide.py`, `build_catalog.py`, `render.sh`.

@@ -20,7 +20,8 @@ COMPONENTS = [
     "deck-annotated-code", "section-divider", "recap",
     "avatar-cards", "block-opener", "demo-script", "evidence-frame",
     "pipeline-flow", "rail-timeline", "scatter-cards", "sheet-frame",
-    "stair-steps", "stat-hero",
+    "stair-steps", "stat-hero", "cycle-grid", "nested-rings", "quiz-choice",
+    "chart-bars", "chart-line", "mascot",
 ]
 
 
@@ -71,6 +72,21 @@ class BuildCatalogTests(unittest.TestCase):
                     text=True, capture_output=True, check=False,
                 )
                 self.assertEqual(check.returncode, 0, f"{theme}\n{check.stdout}")
+
+    def test_decks_with_the_mascot_carry_the_mascot_sprite(self):
+        self.assertIn("mascot", COMPONENTS)
+        symbols = re.findall(r'<symbol id="(m-[\w-]+)"', (SKILL / "components" / "mascot-sprite.html").read_text(encoding="utf-8"))
+        self.assertIn("m-pingo-point", symbols)
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            self.assertEqual(build("--out", str(out)).returncode, 0)
+            for theme in DECK_THEMES:
+                html = (out / f"{theme}.html").read_text(encoding="utf-8")
+                head, body = html.split("<body>", 1)
+                stage = body.split('<div id="stage">', 1)[0]
+                for symbol in symbols:
+                    self.assertEqual(stage.count(f'<symbol id="{symbol}"'), 1, f"{theme} {symbol}")
+                self.assertIn('<use href="#m-pingo-point"/>', body, theme)
 
     def test_index_frames_every_slide_of_every_theme(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -3,9 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The theme owns every color: keep browser dark modes (Chromium auto-dark, Dark Reader) from recoloring the deck. -->
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
 <title>Deck</title>
 <!-- Two links: the shared deck base, then one deck theme:
-     deportivo, metro-deck, pizarra, editorial, terminal, bauhaus, cuaderno, pop, retro.
+     deportivo, metro-deck, pizarra, editorial, terminal, bauhaus, cuaderno, pop, retro,
+     plano-lavanda, plano-durazno, plano-menta. Each theme declares its --motion for the animation layer.
      From this folder the links are ../themes/...; copied to a destination root, use themes/...
      The animation layer (assets/anim/) always goes last; ?print renders the PDF without it. -->
 <link rel="stylesheet" href="../themes/deck-base.css">
