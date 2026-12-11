@@ -52,3 +52,5 @@ L15: T8 evidence: /tmp/t8/catalog-mascot-12themes.png, /tmp/t8/final-pingo-termi
 L16: user screenshot (LibreWolf): cream metro-deck slide rendered dark brown and Pingo lavender = browser dark mode (Dark Reader) recoloring. Fix: deck shell meta color-scheme only light + darkreader-lock; catalog regenerated; pytest 74 passed, 2 failed (brave).
 L17: buenisimo,a ctualiza la skill
 L18: Sync gate needed Brave (absent). check_deck --dom and render.sh now use Brave or the first installed Chromium; --dom measures the settled layout (animations/transitions disabled) because the sweep entrance made the deck fixture cover report overflow at load (RED reproduced with the old checker, new test passes). pytest 77 passed; sync_skills.sh --apply exit 0; ~/.claude, ~/.codex, ~/.pi/agent copies identical to repo (diff -rq).
+L19: commitea ya ctualiza el repo
+L20: Commits on main (fast-forward, pushed 78ea746..e8f094e): T2 01c0061, T1+T3 24f36bb, T4 91c1e38, T5 c5ae0bf, T7+T8 a6f26e1, checker fix 0ff8e96, T6 e8f094e. Pre-existing main work folded into 24f36bb and c5ae0bf. pytest 77 passed at e8f094e.
