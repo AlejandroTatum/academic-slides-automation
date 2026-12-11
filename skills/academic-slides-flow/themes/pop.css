@@ -9,14 +9,83 @@
   --a1: #FF3B30; --a2: #0057FF; --a3: #111111;
   --alt-bg: #FF3B30; --alt-fg: #FFFFFF;
   --display: "Barlow", sans-serif; --body: "Barlow", sans-serif; --mono: "Barlow", sans-serif;
-  --dw: 800; --tt: uppercase;
+  --dw: 800; --tt: uppercase; --ls: -0.01em;
+  --motion: pop;
 }
 .slide { background-image: radial-gradient(#00000026 3px, transparent 3.5px); background-size: 26px 26px; }
 p { font-weight: 700; }
-.kicker { align-self: flex-start; background: #111; color: #FFE14D; padding: 8px 22px; }
+.kicker { align-self: flex-start; background: #111; color: #FFE14D; padding: 10px 22px; font-weight: 800; letter-spacing: .18em; }
 .title { align-self: flex-start; background: #fff; color: #111; border: 8px solid #111; padding: 20px 44px;
   box-shadow: 16px 16px 0 #111; transform: rotate(-1.5deg); }
+.title.sm { font-size: 72px; padding: 14px 34px; } /* the boxed title eats height: keep dense slides on budget */
+.slide.center > :is(.kicker, .title) { align-self: center; } /* a centered composition centers its header too */
 .icon-row li { background: #fff; color: #111; border: 7px solid #111; box-shadow: 12px 12px 0 #111; padding: 40px 20px; }
 .flow-steps .dot, .recap .dot { border: 7px solid #111; box-shadow: 10px 10px 0 #111; color: #fff !important; }
 .big-number .num { -webkit-text-stroke: 8px #111; text-shadow: 14px 14px 0 #111; }
 .icon-row .icon { background: none; padding: 20px; } /* the card is the tile */
+/* Solid comic cards: every card-like component is a white panel with ink outline and hard shadow;
+   the category color stays as a thick top band. Source: deck "DCU, UI, UX y CX" (2026-12-01). */
+.deck-case-map .case-node, .deck-compare .compare-side, .stat-cards li, .stair-steps li {
+  background: #fff; color: #111; border: 7px solid #111; border-radius: 0; box-shadow: 12px 12px 0 #111; }
+.deck-case-map .case-node { border-top: 24px solid var(--node); }
+.deck-compare .compare-side { border-top: 24px solid var(--side); }
+.stair-steps li { border-top: 24px solid var(--k); }
+.stat-cards li.k1 { border-top: 24px solid var(--a1); } .stat-cards li.k2 { border-top: 24px solid var(--a2); } .stat-cards li.k3 { border-top: 24px solid var(--a3); }
+.deck-case-map .case-link::after { color: #111; }
+.rail-timeline .pt { border: 7px solid #111; box-shadow: 8px 8px 0 #111; color: #fff; }
+.rail-timeline .chip { background: #fff; border: 5px solid #111; color: #111; box-shadow: 6px 6px 0 #111; }
+.rail-timeline .node:not(:last-child)::before { background: #111; }
+.rail-timeline .node:not(:last-child)::after { border-left-color: #111; }
+/* Icon tiles as solid stickers, same language as the numbered dots. */
+.icon-row .icon { width: 120px; height: 120px; padding: 34px; border-radius: 50%; background: var(--a1); stroke: #fff; stroke-width: 2.25;
+  border: 7px solid #111; box-shadow: 10px 10px 0 #111; }
+.icon-row li:nth-child(3n+2) .icon { background: var(--a2); }
+.icon-row li:nth-child(3n) .icon { background: var(--a3); }
+/* Nested rings as comic stickers: ink outlines and a hard shadow on the whole drawing. */
+.nested-rings .r-cx, .nested-rings .r-ux, .nested-rings .r-in { filter: drop-shadow(8px 8px 0 #111); }
+.nested-rings .r-cx, .nested-rings .r-ux, .nested-rings .r-in { stroke: #111; stroke-width: 5; }
+.nested-rings .r-cx { fill: #fff; } .nested-rings .r-ux { fill: #FFB3AD; } .nested-rings .r-in { fill: #A8C4FF; }
+.rings-key .sw { border: 6px solid #111; box-shadow: 6px 6px 0 #111; }
+.rings-key li:nth-child(1) .sw { background: #fff; } .rings-key li:nth-child(2) .sw { background: #FFB3AD; } .rings-key li:nth-child(3) .sw { background: #A8C4FF; }
+/* Cycle grid: white comic cards with the step color as a thick left band; the hub is an ink sticker. */
+.cycle-grid .cyc { background: #fff; color: #111; border: 7px solid #111; border-left: 24px solid var(--k); box-shadow: 12px 12px 0 #111; }
+.cycle-grid .n { border: 6px solid #111; color: #fff; }
+.cycle-grid .out { background: #FFE14D; border-color: #111; }
+.cycle-grid .cyc::after { color: #111; }
+.cycle-grid .hub { background: #111; color: #FFE14D; border: 8px solid #fff; box-shadow: 10px 10px 0 #111; }
+/* Extension (T3): the same comic language for the components the cards above do not reach yet. */
+.pipeline-flow .stage, .stat-hero .hero-chips li, .stat-rows li, .demo-script li {
+  background: #fff; color: #111; border: 7px solid #111; border-radius: 0; box-shadow: 12px 12px 0 #111; }
+.pipeline-flow .stage { border-top: 24px solid var(--node); }
+.pipeline-flow .stage.pass { background: var(--node); color: #fff; }
+.pipeline-flow .stage + .stage::before { border-left-color: #111; }
+.stat-hero .hero-chips li, .stat-rows li, .demo-script li { border-left: 24px solid var(--k); }
+.stair-steps .n { -webkit-text-stroke: 3px #111; }
+.flow-steps li:not(:last-child)::after, .cycle-grid .cyc::after { color: #111; }
+.avatar-cards li { background: #fff; color: #111; border: 6px solid #111; box-shadow: 8px 8px 0 #111; }
+.avatar-cards .avatar { border: 5px solid #111; color: #fff; }
+.avatar-cards .meter { border: 4px solid #111; height: 24px; }
+.scatter-cards .paper { border: 6px solid #111; border-radius: 0; box-shadow: 12px 12px 0 #111; }
+.browser-frame, .terminal-frame, .sheet-frame, .demo-cmd { border: 7px solid #111; border-radius: 0; box-shadow: 14px 14px 0 #111; }
+.demo-link, .demo-script .expect, .rail-timeline .chip, .cycle-grid .out, .deck-case-map .case-tag, .block-role { border-radius: 0; }
+.demo-link { border: 6px solid #111; box-shadow: 8px 8px 0 #111; color: #fff; }
+.pin { border: 4px solid #111; color: #fff; }
+.terminal-frame .pin { color: #111; }
+.quiz-choice button { background: #fff; color: #111; border: 7px solid #111; border-radius: 0; box-shadow: 10px 10px 0 #111; }
+.quiz-choice .key { border: 5px solid #111; color: #fff; }
+/* Code: a white panel with a red band and yellow highlighter on the key lines. */
+.deck-annotated-code .code-block { background: #fff; color: #111; border: 7px solid #111; border-left: 24px solid var(--a1); box-shadow: 12px 12px 0 #111; }
+.deck-annotated-code .code-block .hl { background: #FFE14D; }
+.deck-annotated-code .code-note::before { border: 6px solid #111; box-shadow: 6px 6px 0 #111; color: #fff; }
+/* Figure: fat strokes with a hard ink shadow; foot page as an ink sticker. */
+.figure-full svg :is(rect, path) { stroke-width: 10; stroke-linejoin: round; }
+.figure-full svg rect { fill: #fff; filter: drop-shadow(8px 8px 0 #111); }
+.figure-full svg text { font-weight: 800; text-transform: uppercase; }
+.foot { color: #111; }
+.foot .page { padding: 6px 18px; background: #111; color: #FFE14D; }
+/* .alt is the red slide (--alt-bg equals --a1): remap the three categories and muted to colors that read on red,
+   so accent text, chart marks and callouts never vanish. a1 yellow, a2 white, a3 ink. */
+.alt { --a1: #FFE14D; --a2: #FFFFFF; --a3: #111111; --muted: #4A0E0A; --dot-fg: #111111; }
+.alt .title .a { color: #FF3B30; } /* the title is a white box even on red */
+.alt .flow-steps .dot, .alt .recap .dot { color: #111 !important; }
+.alt .flow-steps li:nth-child(3n) .dot, .alt .recap li:nth-child(3n) .dot { color: #fff !important; }

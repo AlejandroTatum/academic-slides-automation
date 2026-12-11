@@ -25,6 +25,7 @@
   --alt-bg: var(--coal); --alt-fg: var(--white);
   --body: var(--text); --mono: var(--text);
   --dw: 400; --tt: uppercase; --ls: 0;
+  --motion: sweep;
 }
 
 * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -48,7 +49,7 @@ p { font-size: 32px; font-weight: 600; line-height: 1.3; margin: 0; }
 .kicker::before { content: ""; width: 56px; height: 6px; background: currentColor; }
 .dark .kicker, .alt .kicker { color: var(--yellow); }
 .blue .kicker, .yellow .kicker { color: inherit; }
-.title { font: 400 104px/1.02 var(--display); margin: 0; }
+.title { font: 400 104px/1.02 var(--display); letter-spacing: .01em; margin: 0; text-wrap: balance; }
 .title.xl { font-size: 128px; }
 .title.sm { font-size: 86px; }
 .a { color: var(--blue); }
@@ -59,6 +60,48 @@ p { font-size: 32px; font-weight: 600; line-height: 1.3; margin: 0; }
 .foot .page { border: 3px solid currentColor; border-radius: 999px; padding: 6px 20px; letter-spacing: .04em; }
 .foot .bar { position: absolute; left: -120px; bottom: -46px; height: 10px; background: var(--yellow); }
 .yellow .foot .bar { background: var(--ink); }
+
+/* Identity: team kit. Cards are white jerseys with a heavy color band across the top, numbers are collegiate jersey
+   numerals (Graduate) on rounded patches, frames sit on the yellow hard shadow of the live monitor. */
+.stat-cards li, .deck-compare .compare-side, .deck-case-map .case-node, .cycle-grid .cyc, .stair-steps li, .pipeline-flow .stage,
+.stat-hero .hero-chips li, .stat-rows li, .demo-script li {
+  --band: var(--k, var(--blue)); background: var(--white); color: var(--ink); border: 0; border-top: 22px solid var(--band); border-radius: 0 0 20px 20px; }
+.stat-cards li.k1 { --band: var(--a1); } .stat-cards li.k2 { --band: var(--a2); } .stat-cards li.k3 { --band: var(--a3); }
+.stat-cards li:not([class]) { --band: var(--ink); }
+.deck-compare .compare-side { --band: var(--side); }
+.deck-case-map .case-node, .pipeline-flow .stage { --band: var(--node); }
+.cycle-grid .cyc { border-top: 0; border-left: 22px solid var(--band); border-radius: 0 20px 20px 0; }
+.stat-hero .hero-chips li, .stat-rows li, .demo-script li { border-top: 0; border-left: 16px solid var(--band); border-radius: 0 16px 16px 0; }
+.stair-steps li { background: var(--white); }
+.stat-cards .big { font-size: 96px; white-space: nowrap; color: var(--ink); } /* jersey numerals in ink; the band carries the category */
+.pipeline-flow .stage.pass { background: var(--coal); color: var(--white); }
+.pipeline-flow .stage.pass .lbl, .pipeline-flow .stage.pass .tag { color: var(--yellow); }
+.stat-cards .big, .stair-steps .n, .stat-hero .hero-num .count { font-family: var(--display); font-weight: 400; }
+.stair-steps .n { color: var(--white); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; text-shadow: 5px 5px 0 var(--band); }
+.deck-case-map .case-role, .pipeline-flow .tag { font-weight: 800; letter-spacing: .2em; }
+/* Markers: jersey patches — rounded squares, Graduate numerals, ink outline. */
+.flow-steps .dot, .recap .dot, .rail-timeline .pt, .cycle-grid .n, .deck-annotated-code .code-note::before {
+  border-radius: 26%; border: 6px solid var(--ink); font-family: var(--display); font-weight: 400; }
+.rail-timeline .pt { box-shadow: 0 0 0 8px var(--bg); }
+.dark .flow-steps .dot, .dark .recap .dot, .alt .flow-steps .dot, .alt .recap .dot { border-color: var(--white); }
+.avatar-cards .avatar, .quiz-choice .key, .pin { border-radius: 26%; font-family: var(--display); font-weight: 400; }
+.rail-timeline .node:not(:last-child)::before { height: 12px; top: 34px; background: var(--ink); }
+.rail-timeline .node:not(:last-child)::after { border-left-color: var(--ink); }
+.avatar-cards li { background: var(--white); }
+.quiz-choice button { background: var(--white); border-width: 5px; border-radius: 0 0 18px 18px; border-top-width: 16px; }
+/* Code: the coal board with a yellow band. */
+.deck-annotated-code .code-block { background: var(--coal); color: var(--white); border-left: 16px solid var(--yellow); border-radius: 0 20px 20px 0; }
+.deck-annotated-code .code-block span::before { color: #9B9DA8; }
+.deck-annotated-code .code-block .hl { background: color-mix(in srgb, var(--blue) 45%, transparent); }
+/* Frames: ink outline and the yellow monitor shadow. */
+.browser-frame, .terminal-frame, .sheet-frame, .demo-cmd { border: 5px solid var(--ink); border-radius: 20px; box-shadow: 14px 14px 0 var(--yellow); }
+.sheet-frame { border-radius: 0; }
+.scatter-cards .paper { border-radius: 0 0 14px 14px; border-top: 16px solid var(--yellow); }
+/* Icons: coal tiles, category stroke. */
+.icon-row .icon { background: var(--coal); border-radius: 30%; stroke-width: 2.25; }
+/* Figure: bold strokes, rounded, uppercase labels. */
+.figure-full svg :is(rect, path) { stroke-width: 9; stroke-linejoin: round; }
+.figure-full svg text { font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
 
 #notes { position: absolute; left: 40px; right: 40px; bottom: 110px; z-index: 6; display: none; padding: 22px 28px; border-radius: 18px;
   background: rgba(19, 19, 22, .95); color: #E6E6EC; border: 3px solid var(--yellow); font: 500 28px/1.4 var(--text); }

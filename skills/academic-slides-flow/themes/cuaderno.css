@@ -5,19 +5,78 @@
 @font-face { font-family: "Caladea"; src: url(../assets/fonts/caladea-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: block; }
 
 :root {
-  --bg: #FDFCF7; --fg: #22313F; --muted: #5E6E7C;
-  --a1: #2C6FBB; --a2: #D1495B; --a3: #2E8B57;
-  --alt-bg: #D9C9A3; --alt-fg: #22313F;
+  --bg: #FFFDF7; --fg: #1D2B3A; --muted: #586776;
+  --a1: #1F5FAE; --a2: #C8374B; --a3: #23794A;
+  --alt-bg: #D8C59C; --alt-fg: #1D2B3A;
   --display: "Caladea", Georgia, serif; --body: "Caladea", Georgia, serif; --mono: "Caladea", Georgia, serif;
   --dw: 700;
+  --motion: ink;
 }
-.slide { padding-left: 240px; background-image: repeating-linear-gradient(180deg, transparent 0 62px, #BFD7EA 62px 65px); }
-.slide::before { content: ""; position: absolute; left: 170px; top: 0; bottom: 0; width: 4px; background: #E58C8C; z-index: 0; }
+.slide { padding-left: 240px; }
+.slide::before { content: ""; position: absolute; left: 170px; top: 0; bottom: 0; width: 4px; background: #E79A9A; z-index: 0; }
 .slide.alt { background-image: none; }
-.kicker { text-transform: none; letter-spacing: 0; font-style: italic; font-size: 34px; }
-.title { align-self: flex-start; background: linear-gradient(transparent 58%, #FFF17699 58% 92%, transparent 92%); }
+.kicker { text-transform: none; letter-spacing: .01em; font-style: italic; font-weight: 400; font-size: 36px; }
+.title { letter-spacing: -0.01em; line-height: 1.08; }
+.title { align-self: flex-start; text-decoration: underline #FFE46A; text-decoration-thickness: .3em; text-underline-offset: -.16em;
+  text-decoration-skip-ink: none; } /* highlighter: one band per wrapped line */
+.alt .title { text-decoration: none; }
+.slide.center > .title { align-self: center; } /* a centered composition centers its title too */
 .flow-steps .dot, .recap .dot { background: transparent !important; border: 6px solid currentColor; color: var(--a1);
   border-radius: 46% 54% 50% 50% / 55% 45% 55% 45% !important; }
 .flow-steps li:nth-child(3n+2) .dot, .recap li:nth-child(3n+2) .dot { color: var(--a2); }
 .flow-steps li:nth-child(3n) .dot, .recap li:nth-child(3n) .dot { color: var(--a3); }
 .foot { left: 240px; }
+
+/* Identity: paper taped into the notebook. Cards are white sheets, slightly tilted, held by a strip of tape in their
+   category (pen) color; markers are hand-drawn ink rings; frames are pasted printouts with a soft offset. */
+.stat-cards li, .deck-compare .compare-side, .deck-case-map .case-node, .cycle-grid .cyc, .stair-steps li, .pipeline-flow .stage,
+.stat-hero .hero-chips li, .stat-rows li, .demo-script li {
+  position: relative; background: #FFFFFF; border: 2px solid color-mix(in srgb, var(--fg) 16%, transparent); border-radius: 3px;
+  box-shadow: 5px 7px 0 color-mix(in srgb, var(--fg) 10%, transparent); }
+.stat-cards li, .deck-compare .compare-side, .deck-case-map .case-node, .cycle-grid .cyc, .stair-steps li { padding-top: 48px; rotate: -.6deg; }
+.stat-cards li:nth-child(even), .deck-compare .compare-side + .compare-side, .deck-case-map .case-node:nth-child(3), .cycle-grid .cyc:nth-child(even),
+.stair-steps li:nth-child(even) { rotate: .5deg; }
+.stat-cards li::before, .deck-compare .compare-side::before, .deck-case-map .case-node::before, .cycle-grid .cyc::before, .stair-steps li::before,
+.scatter-cards .paper::before {
+  content: ""; position: absolute; left: 50%; top: -16px; width: 150px; height: 38px; translate: -50% 0; rotate: -2deg;
+  background: color-mix(in srgb, var(--tape) 38%, transparent); }
+.stat-cards li { --tape: var(--muted); } .stat-cards li.k1 { --tape: var(--a1); } .stat-cards li.k2 { --tape: var(--a2); } .stat-cards li.k3 { --tape: var(--a3); }
+.deck-compare .compare-side { --tape: var(--side); }
+.deck-case-map .case-node { --tape: var(--node); }
+.cycle-grid .cyc, .stair-steps li { --tape: var(--k); }
+.scatter-cards .paper::before { background: #FFE46AB3; }
+.pipeline-flow .stage, .stat-hero .hero-chips li, .stat-rows li, .demo-script li { border-left-width: 6px; }
+.pipeline-flow .stage { border-top-width: 8px; border-top-color: var(--node); }
+.pipeline-flow .stage.pass { background: #FFFFFF; color: inherit; border: 5px solid var(--node); }
+.cycle-grid .cyc { border-left: 2px solid color-mix(in srgb, var(--fg) 16%, transparent); }
+.stair-steps li { border-top: 2px solid color-mix(in srgb, var(--fg) 16%, transparent); }
+.deck-compare .compare-side, .deck-case-map .case-node, .stat-cards li { border-top: 2px solid color-mix(in srgb, var(--fg) 16%, transparent); }
+.stat-cards .big, .stair-steps .n, .stat-hero .hero-num .count, .big-number .num { font-style: italic; }
+.deck-case-map .case-tag, .cycle-grid .out, .rail-timeline .chip { border-radius: 46% 54% 50% 50% / 55% 45% 55% 45%; }
+.deck-case-map .case-role, .pipeline-flow .tag { text-transform: none; letter-spacing: .01em; font-style: italic; font-size: 30px; }
+/* Markers: ink rings, never filled discs. */
+.rail-timeline .pt, .cycle-grid .n, .avatar-cards .avatar, .quiz-choice .key, .deck-annotated-code .code-note::before {
+  background: var(--bg); color: var(--k, var(--a1)); border: 5px solid currentColor; border-radius: 46% 54% 50% 50% / 55% 45% 55% 45%; }
+.cycle-grid .n { background: #FFFFFF; }
+.pin { background: #FFFFFF; color: var(--pin); border: 4px solid currentColor; border-radius: 46% 54% 50% 50% / 55% 45% 55% 45%; }
+.rail-timeline .node:not(:last-child)::before { height: 5px; top: 38px; background: var(--fg); opacity: .55; }
+.rail-timeline .node:not(:last-child)::after { border-left-color: color-mix(in srgb, var(--fg) 55%, transparent); }
+.avatar-cards li { background: #FFFFFF; border: 2px solid color-mix(in srgb, var(--fg) 16%, transparent); border-radius: 3px; }
+.quiz-choice button { background: #FFFFFF; border-width: 3px; border-radius: 3px; box-shadow: 5px 7px 0 color-mix(in srgb, var(--fg) 10%, transparent); }
+/* Code: a white sheet with the notebook's red margin line. */
+.deck-annotated-code .code-block { background: #FFFFFF; border: 2px solid color-mix(in srgb, var(--fg) 16%, transparent); border-left: 6px solid #E79A9A;
+  box-shadow: 5px 7px 0 color-mix(in srgb, var(--fg) 10%, transparent); }
+.deck-annotated-code .code-block .hl { background: #FFE46A99; }
+/* Frames: pasted printouts. */
+.browser-frame, .terminal-frame, .sheet-frame, .demo-cmd { border-width: 3px; border-radius: 4px; box-shadow: 6px 8px 0 color-mix(in srgb, var(--fg) 12%, transparent); }
+.scatter-cards .paper { border-radius: 2px; }
+/* Icons: ringed in ink. */
+.icon-row .icon { background: none; border: 5px solid currentColor; border-radius: 46% 54% 50% 50% / 55% 45% 55% 45%; padding: 40px; }
+/* Figure: round pen strokes, handwritten labels. */
+.figure-full svg :is(rect, path) { stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.figure-full svg rect { rx: 30px; }
+.figure-full svg text { font-family: var(--display); font-style: italic; font-weight: 700; }
+.figure-full figcaption { font-style: italic; }
+/* Foot: the page number circled in pen. */
+.foot { font-family: var(--body); font-style: italic; letter-spacing: .04em; }
+.foot .page { padding: 4px 16px; border: 3px solid currentColor; border-radius: 46% 54% 50% 50% / 55% 45% 55% 45%; }

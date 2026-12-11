@@ -7,15 +7,70 @@
 @font-face { font-family: "Inter"; src: url(../assets/fonts/inter-600.woff2) format("woff2"); font-weight: 600; font-style: normal; font-display: block; }
 
 :root {
-  --bg: #F7F3EC; --fg: #141414; --muted: #6E665B;
-  --a1: #C8102E; --a2: #141414; --a3: #8C7B62;
-  --alt-bg: #141414; --alt-fg: #F7F3EC;
+  --bg: #F6F1E7; --fg: #121212; --muted: #625A4F;
+  --a1: #B3122B; --a2: #121212; --a3: #86704F;
+  --alt-bg: #121212; --alt-fg: #F6F1E7;
   --display: "C059", Georgia, serif; --body: "Inter", system-ui, sans-serif; --mono: "Inter", system-ui, sans-serif;
-  --dw: 700; --ls: -0.01em;
+  --dw: 400; --ls: -0.022em;
+  --motion: fade;
 }
-.slide { border-top: 22px solid #141414; padding-top: 150px; }
+.slide { border-top: 22px solid #121212; padding-top: 150px; }
 .slide::before { content: ""; position: absolute; left: 140px; right: 140px; top: 100px; height: 3px; background: currentColor; }
-.kicker { letter-spacing: .3em; }
-.title { font-size: 120px; }
+.kicker { font-family: var(--body); font-weight: 600; letter-spacing: .28em; }
+.title { font-size: 124px; line-height: 1.02; }
+.title .a { font-style: italic; }
+.lead { font-family: var(--display); font-style: italic; }
 .flow-steps .dot, .recap .dot { border-radius: 0 !important; background: transparent !important; color: inherit !important;
   border-top: 8px solid var(--a1); font-style: italic; }
+
+/* Identity: magazine page. Hairline rules instead of filled cards, italic serif numerals as markers,
+   square corners everywhere; the category color lives only in the top rule and the numeral. */
+.stat-cards li, .deck-compare .compare-side, .deck-case-map .case-node, .cycle-grid .cyc, .stair-steps li, .pipeline-flow .stage,
+.stat-hero .hero-chips li, .stat-rows li, .demo-script li {
+  background: none; border: 0; border-radius: 0; border-top: 4px solid var(--fg); border-bottom: 2px solid color-mix(in srgb, var(--fg) 22%, transparent);
+  padding-left: 0; padding-right: 0; }
+.stat-cards li.k1 { border-top-color: var(--a1); } .stat-cards li.k2 { border-top-color: var(--a2); } .stat-cards li.k3 { border-top-color: var(--a3); }
+.deck-compare .compare-side { border-top-color: var(--side); }
+.deck-case-map .case-node { border-top-color: var(--node); }
+.pipeline-flow .stage { border-top-color: var(--node); }
+.pipeline-flow .stage.pass { background: none; color: inherit; }
+.pipeline-flow .stage.pass .lbl { color: var(--node); font-style: italic; }
+.cycle-grid .cyc, .stair-steps li { border-top-color: var(--k); }
+.cycle-grid .cyc { padding-left: 0; }
+.stat-cards .big, .stat-hero .hero-num .count, .big-number .num { font-style: italic; }
+.deck-case-map .case-node strong, .deck-compare .compare-side h2 { font-weight: 400; }
+.deck-case-map .case-tag, .cycle-grid .out, .rail-timeline .chip { border-radius: 0; border-width: 0 0 3px; padding: 2px 0; }
+.deck-case-map .case-tag.on { background: none; color: var(--node); }
+/* Markers: an italic serif numeral on a short rule; rail and cycle points are hairline rings. */
+.flow-steps .dot, .recap .dot { border-radius: 0 !important; background: transparent !important; color: var(--a1) !important;
+  border-top: 6px solid currentColor; font-style: italic; }
+.flow-steps li:nth-child(3n+2) .dot, .recap li:nth-child(3n+2) .dot { color: var(--a2) !important; }
+.flow-steps li:nth-child(3n) .dot, .recap li:nth-child(3n) .dot { color: var(--a3) !important; }
+.rail-timeline .pt, .cycle-grid .n, .avatar-cards .avatar, .quiz-choice .key, .deck-annotated-code .code-note::before {
+  background: var(--bg); color: var(--k, var(--a1)); border: 3px solid currentColor; font-family: var(--display); font-weight: 400; font-style: italic; }
+.pin { background: var(--bg); color: var(--pin); border: 3px solid currentColor; font: italic 400 30px/1 var(--display); }
+.terminal-frame .pin { background: var(--fg); color: var(--bg); }
+.stair-steps .n { font-style: italic; font-weight: 400; }
+.rail-timeline .node:not(:last-child)::before { height: 3px; top: 39px; background: var(--fg); }
+.rail-timeline .node:not(:last-child)::after { border-left-color: var(--fg); }
+.flow-steps li:not(:last-child)::after, .deck-case-map .case-link::after { font-family: var(--display); font-weight: 400; }
+/* Code: a set-off block between two rules, no fill. */
+.deck-annotated-code .code-block { background: none; border-left: 0; border-top: 4px solid var(--fg); border-bottom: 2px solid var(--fg); padding-left: 0; padding-right: 0; }
+.deck-annotated-code .code-block .hl { margin: 0; padding: 0; background: color-mix(in srgb, var(--a1) 12%, transparent); }
+/* Frames and lists: square, unshadowed, hairline. */
+.browser-frame, .terminal-frame, .sheet-frame, .demo-cmd { border-radius: 0; border-width: 3px; box-shadow: none; }
+.browser-frame .url, .terminal-frame .ttl, .demo-link, .demo-script .expect { border-radius: 0; }
+.demo-link { box-shadow: none; }
+.avatar-cards li { background: none; border-radius: 0; border-bottom: 2px solid color-mix(in srgb, var(--fg) 22%, transparent); padding-left: 0; }
+.avatar-cards .meter, .avatar-cards .meter::before { border-radius: 0; height: 8px; }
+.scatter-cards .paper { border-radius: 0; box-shadow: none; border-top: 8px solid var(--a1); }
+.quiz-choice button { border-radius: 0; background: none; border-width: 0 0 3px; }
+.icon-row .icon { background: none; border-radius: 0; border-top: 4px solid currentColor; padding: 36px 48px 48px; stroke-width: 1.25; }
+/* Figure: thin square strokes, serif labels. */
+.figure-full svg :is(rect, path, line, polyline, circle, ellipse) { stroke-width: 3; }
+.figure-full svg rect { rx: 0; }
+.figure-full svg text { font-family: var(--display); font-weight: 400; }
+.figure-full figcaption { font-family: var(--display); font-style: italic; }
+/* Page foot: a running rule with an italic folio. */
+.foot { border-top: 2px solid currentColor; padding-top: 14px; font-family: var(--body); }
+.foot .page { font: italic 400 34px/1 var(--display); letter-spacing: 0; }
